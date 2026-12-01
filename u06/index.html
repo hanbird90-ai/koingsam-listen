@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영어 나무 · 유닛 6 듣기·녹음</title>
+<style>
+:root{--g:#2f6b3a;--l:#eef6ea;--o:#e8833a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;background:#fbf8f1;color:#2b2b2b}
+header{background:var(--g);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:14px;opacity:.9}
+.tip{margin:12px;padding:12px 14px;background:var(--l);border-radius:12px;font-size:15px;line-height:1.6}
+.card{margin:10px 12px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0001}
+.num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--g);color:#fff;font-size:13px;margin-right:8px}
+.s{font-size:20px;font-weight:600;line-height:1.4}
+.row{display:flex;gap:8px;margin-top:12px}
+button{flex:1;border:0;border-radius:12px;padding:14px 4px;font-size:16px;font-weight:600;color:#fff;background:var(--g)}
+button.rec{background:var(--o)}button.rec.on{background:#c62828}
+button.my{background:#5b7fb5}button:disabled{background:#ccc}
+footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px}
+</style></head><body>
+<header><h1>영어 나무 · 유닛 6</h1><p>듣고 · 따라 말하고 · 내 목소리 들어 보기</p></header>
+<div class="tip">① <b>듣기</b>를 눌러 들어 보세요.<br>② <b>녹음</b>을 누르고 따라 말한 뒤, 다시 눌러 멈춥니다.<br>③ <b>내 소리</b>로 내 목소리를 들어 보세요.<br><small>처음에 마이크 허용 창이 뜨면 "허용"을 눌러 주세요.</small></div>
+<div id="list"></div>
+<footer>© 2026 Koingsam · 영어 나무 · 수강생 개인 학습용입니다. 무단 복제·배포를 금합니다.<br>녹음은 폰 안에서만 쓰이고 어디로도 보내지지 않습니다.</footer>
+<script>
+const items=[["01", "I need water."], ["02", "I need water now."], ["03", "I need a room."], ["04", "I need a room for two."], ["05", "I need a room for Sunday."], ["06", "I need money."], ["07", "I need money for the bus."], ["08", "I need time."], ["09", "I need time to sleep until noon."], ["10", "I have a business."], ["11", "I have my own business."], ["12", "I have my own business in Busan."], ["13", "I don't have money."], ["14", "I don't have time."], ["15", "She needs water."], ["16", "I needed a room."], ["17", "I'm going to need money."]];
+const list=document.getElementById('list');
+let rec=null,stream=null,chunks=[];
+function stopAll(){document.querySelectorAll('audio').forEach(a=>a.pause());window.__a&&window.__a.forEach(a=>a.pause())}
+window.__a=[];
+items.forEach(([n,s])=>{
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML='<span class="num">'+parseInt(n)+'</span><span class="s">'+s+'</span><div class="row"><button class="ls">▶ 듣기</button><button class="rec">● 녹음</button><button class="my" disabled>▶ 내 소리</button></div>';
+  const au=new Audio(n+'.mp3');au.preload='none';window.__a.push(au);
+  let mine=null,tm=null;
+  const ls=d.querySelector('.ls'),rb=d.querySelector('.rec'),my=d.querySelector('.my');
+  ls.onclick=()=>{stopAll();au.currentTime=0;au.play()};
+  my.onclick=()=>{if(mine){stopAll();mine.currentTime=0;mine.play()}};
+  rb.onclick=async()=>{
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    stopAll();
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('마이크를 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크 허용)');return}
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());clearTimeout(tm);
+      const b=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});
+      mine=new Audio(URL.createObjectURL(b));window.__a.push(mine);my.disabled=false;
+      rb.classList.remove('on');rb.textContent='● 다시 녹음';
+    };
+    rec.start();rb.classList.add('on');rb.textContent='■ 멈추기';
+    tm=setTimeout(()=>{if(rec.state==='recording')rec.stop()},60000);
+  };
+  list.appendChild(d);
+});
+</script></body></html>
