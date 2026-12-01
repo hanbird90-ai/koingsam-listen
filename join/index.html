@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영어 나무 · 새싹 반 수강생 모집</title>
+<style>
+:root{--g:#2f6b3a;--l:#eef6ea;--o:#e8833a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;background:#fbf8f1;color:#2b2b2b;line-height:1.7}
+.hero{background:var(--g);color:#fff;padding:36px 20px;text-align:center}
+.hero small{opacity:.85;font-size:15px}
+.hero h1{margin:10px 0 8px;font-size:26px;line-height:1.35}
+.hero p{margin:0;font-size:16px;opacity:.95}
+section{margin:14px 12px;padding:18px;background:#fff;border-radius:16px;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 10px;font-size:19px;color:var(--g)}
+ul{margin:0;padding-left:20px;font-size:17px}li{margin:4px 0}
+.step{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:17px}
+.step b.n{flex:none;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--g);color:#fff;font-size:14px}
+.demo .s{font-size:22px;font-weight:700;margin:6px 0 12px}
+button{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:var(--o)}
+.info{background:var(--l);box-shadow:none}
+.info p{margin:4px 0;font-size:17px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:var(--g);margin-top:8px}
+footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px}
+</style></head><body>
+<div class="hero">
+<small>영어 나무 · 새싹 반</small>
+<h1>하루 10분,<br>영어가 입에 붙어요</h1>
+<p>처음이어도 괜찮아요.<br>쉬운 문장부터 천천히 함께해요.</p>
+</div>
+
+<section>
+<h2>이런 분께 맞아요</h2>
+<ul>
+<li>영어를 처음 시작하고 싶은 분</li>
+<li>배웠는데 입이 안 떨어지는 분</li>
+<li>여행에서 한마디라도 하고 싶은 분</li>
+<li>혼자 하면 작심삼일이 되는 분</li>
+</ul>
+</section>
+
+<section>
+<h2>이렇게 배워요</h2>
+<div class="step"><b class="n">1</b><span><b>수업</b> 격주 수요일, 2시간. 한 번에 한 가지 문장 틀만 익혀요.</span></div>
+<div class="step"><b class="n">2</b><span><b>듣기·녹음</b> 교재의 QR을 폰으로 찍으면 원어민 소리를 듣고, 내 목소리를 녹음해 비교해요.</span></div>
+<div class="step"><b class="n">3</b><span><b>오늘의 숙제</b> 매일 5가지만 체크하면 도장이 찍혀요. 연속으로 모으면 🌱이 자라요.</span></div>
+</section>
+
+<section class="demo">
+<h2>맛보기 · 눌러서 들어 보세요</h2>
+<div class="s">I want to travel to Italy.</div>
+<button id="p">▶ 듣기</button>
+<audio id="a" src="../u01/05.mp3" preload="none"></audio>
+</section>
+
+<section class="info">
+<h2>수업 안내</h2>
+<p>📅 첫 수업: <b>12월 9일 (수)</b></p>
+<p>🕒 시간 · 장소 · 수강료: 문의해 주세요</p>
+</section>
+
+<section>
+<h2>신청 · 문의</h2>
+<p style="margin:0 0 6px;font-size:16px">궁금한 점은 편하게 물어보세요.</p>
+<a class="btn" href="https://hanbird90-ai.github.io/koingsam-listen/">📖 교재 듣기 페이지 미리 보기</a>
+</section>
+
+<footer>© 2026 Koingsam · 영어 나무</footer>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('p');
+b.onclick=()=>{if(a.paused){a.currentTime=0;a.play()}else{a.pause()}};
+a.onplay=()=>b.textContent='■ 멈춤';a.onpause=a.onended=()=>b.textContent='▶ 듣기';
+</script>
+</body></html>
