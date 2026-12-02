@@ -1,56 +1,48 @@
-ET.topics.push({
+/* 어순. 단계 기준: A 누가·한다·무엇을 세 블록 / A1 블록 안이 길어짐(한 가지 덧붙이기) / B 어디서·언제를 맨 뒤에 붙이기 / B1 같은 틀로 두 문장 잇기 / C 한 상황을 세 문장으로 / C1 연결어와 함께 내 이야기 */
+ET.addTopic({
   id:'어순',slug:'order',n:1,sub:'앞에서부터 쌓아요',icon:'order',bg:'#e3efe7',
   stuck:'"저는 커피를 마셔요"를 영어로 하려는데, 어디서부터 말할지 몰라 멈췄어요.',
-  levels:{
-    A:{
-      scene:'식당에서 "저는 커피를 마셔요"라고 말하고 싶었어요. 아는 단어는 다 있는데, 무엇부터 말해야 할지 몰라 멈췄어요.',
-      art:{type:'blocks',label:'한국어는 한다가 맨 끝, 영어는 두 번째',rows:[
-        {tag:'한국어',parts:[['나는','who'],['커피를','what'],['마셔요','do']]},
-        {tag:'영어',parts:[['I','who'],['drink','do'],['coffee','what']]}]},
-      caption:'한국어는 "한다"가 맨 끝이에요. 영어는 "누가" 다음, 두 번째에 와요.',
-      sentences:[
-        {en:'I drink coffee.',ko:'저는 커피를 마셔요.'},
-        {en:'I like tea.',ko:'저는 차를 좋아해요.'},
-        {en:'We eat lunch.',ko:'우리는 점심을 먹어요.'},
-        {en:'You open the door.',ko:'당신은 문을 열어요.'},
-        {en:'They read books.',ko:'그들은 책을 읽어요.'}],
-      games:[
-        {t:'order',ko:'저는 커피를 마셔요.',words:['I','drink','coffee']},
-        {t:'pick',q:'"I like tea."에서 "한다"에 해당하는 말은 어느 것일까요?',opts:['I','like','tea'],a:1},
-        {t:'order',ko:'우리는 점심을 먹어요.',words:['We','eat','lunch']},
-        {t:'pick',q:'어느 문장이 "누가 → 한다 → 무엇을" 순서일까요?',opts:['I coffee drink.','I drink coffee.','Drink I coffee.'],a:1}],
-      aha:'영어는 "누가 → 한다 → 무엇을" 순서예요. 한다는 두 번째!',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 이 순서를 어려워해요. 한국어는 "한다"가 맨 끝에 오는 말이라서 그럴 수 있어요.'}
-    },
-    B:{
-      scene:'친구에게 "민수와 지나가 시장에서 사과를 사요"처럼 길게 말하고 싶은데, 말이 길어지니 순서가 뒤엉켰어요.',
-      art:{type:'blocks',label:'긴 문장도 같은 순서',rows:[
-        {tag:'한국어',parts:[['민수와 지나는','who'],['시장에서','extra'],['사과를','what'],['사요','do']]},
-        {tag:'영어',parts:[['Minsu and Jina','who'],['buy','do'],['apples','what'],['at the market','extra']]}]},
-      caption:'문장이 길어져도 앞부분은 그대로예요. "어디서·언제"는 맨 뒤에 붙여요.',
-      sentences:[
-        {en:'Minsu and Jina buy apples at the market.',ko:'민수와 지나는 시장에서 사과를 사요.'},
-        {en:'My friends and I drink coffee here.',ko:'친구들과 저는 여기서 커피를 마셔요.'},
-        {en:'Jina and Minsu eat lunch at noon.',ko:'지나와 민수는 정오에 점심을 먹어요.'},
-        {en:'We open the window every morning.',ko:'우리는 매일 아침 창문을 열어요.'}],
-      games:[
-        {t:'order',ko:'민수와 지나는 시장에서 사과를 사요.',words:['Minsu','and','Jina','buy','apples','at','the','market']},
-        {t:'pick',q:'"우리는 매일 아침 창문을 열어요."에 맞는 문장은?',opts:['We open the window every morning.','We every morning open the window.','Open we the window every morning.'],a:0},
-        {t:'order',ko:'친구들과 저는 여기서 커피를 마셔요.',words:['My','friends','and','I','drink','coffee','here']}],
-      aha:'짧은 문장 뒤에 "어디서, 언제"를 붙이면 길어져요. 앞부분 순서는 그대로예요.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 "어디서·언제"를 앞에 넣고 싶어 해요. 한국어에서는 그 말이 앞쪽에 오는 일이 많아서 그럴 수 있어요.'}
-    },
-    C:{
-      scene:'한 문장을 말하고 나서 다음 문장이 바로 나오지 않아 멈췄어요. 같은 순서로 한 번 더 말하면 돼요.',
-      art:{type:'blocks',label:'두 문장도 같은 순서',rows:[
-        {tag:'첫 문장',parts:[['We','who'],['open','do'],['the window','what']]},
-        {tag:'다음 문장',parts:[['We','who'],['drink','do'],['coffee','what'],['here','extra']]}]},
-      caption:'두 문장 모두 "누가 → 한다 → 무엇을"이에요. 틀에 단어만 바꿔 끼우면 돼요.',
-      sets:[
-        {en:['We open the window.','We drink coffee here.'],ko:'우리는 창문을 열어요. 우리는 여기서 커피를 마셔요.'},
-        {en:['They eat lunch.','They read books after lunch.'],ko:'그들은 점심을 먹어요. 그들은 점심 후에 책을 읽어요.'}],
-      school:{term:'주어-동사-목적어(SVO)',text:'영어의 "누가 → 한다 → 무엇을" 순서를 학교에서는 "주어-동사-목적어"라고 해요. 한국어는 "주어-목적어-동사" 순서예요. 이름은 몰라도 말하는 데는 문제없어요.'},
-      aha:'한 문장을 말하고, 같은 틀로 한 문장 더. 두 문장이면 대화가 이어져요.'
-    }
+  reason:{kind:'한국어에 없어서',text:'많은 분이 이 순서를 어려워해요. 한국어는 "한다"가 맨 끝에 오는 말이라서 그럴 수 있어요.'},
+  lv:{
+    A:{sc:'식당에서 "저는 커피를 마셔요"라고 말하고 싶었어요. 아는 단어는 다 있는데, 무엇부터 말해야 할지 몰라 멈췄어요.',
+      art:{type:'blocks',label:'한국어는 한다가 맨 끝, 영어는 두 번째',rows:[{tag:'한국어',parts:[['나는','who'],['커피를','what'],['마셔요','do']]},{tag:'영어',parts:[['I','who'],['drink','do'],['coffee','what']]}]},
+      cp:'한국어는 "한다"가 맨 끝이에요. 영어는 "누가" 다음, 두 번째에 와요.',
+      s:[['I drink coffee.','저는 커피를 마셔요.'],['I like tea.','저는 차를 좋아해요.'],['We eat lunch.','우리는 점심을 먹어요.'],['You open the door.','당신은 문을 열어요.'],['They read books.','그들은 책을 읽어요.']],
+      g:[['o',0],['p','"I like tea."에서 "한다"에 해당하는 말은 어느 것일까요?',['I','like','tea'],1],['o',2],['p','어느 문장이 "누가 → 한다 → 무엇을" 순서일까요?',['I coffee drink.','I drink coffee.','Drink I coffee.'],1]],
+      a:'영어는 "누가 → 한다 → 무엇을" 순서예요. 한다는 두 번째!'},
+    A1:{sc:'"제 친구들은 뜨거운 커피를 마셔요"처럼 말이 조금 길어지니, 한다를 어디에 둘지 다시 헷갈렸어요.',
+      art:{type:'blocks',label:'블록이 길어져도 순서는 그대로',rows:[{tag:'한국어',parts:[['내 친구들은','who'],['뜨거운 커피를','what'],['마셔요','do']]},{tag:'영어',parts:[['My friends','who'],['drink','do'],['hot coffee','what']]}]},
+      cp:'블록 안이 길어져도 순서는 그대로예요. 한다는 여전히 두 번째 블록이에요.',
+      s:[['My friends drink hot coffee.','제 친구들은 뜨거운 커피를 마셔요.'],['We eat a big lunch.','우리는 점심을 푸짐하게 먹어요.'],['My sisters read long books.','제 여동생들은 긴 책을 읽어요.'],['Our kids open the front door.','우리 아이들은 현관문을 열어요.'],['You and I like sweet tea.','당신과 저는 달콤한 차를 좋아해요.']],
+      g:[['o',0],['p','어느 문장이 맞을까요?',['We a big lunch eat.','We eat a big lunch.','Eat we a big lunch.'],1],['o',3],['p','"My friends drink hot coffee."에서 "한다"는 몇 번째 블록일까요?',['첫 번째','두 번째','세 번째'],1]],
+      a:'말이 길어져도 블록 순서는 같아요. 한다는 언제나 두 번째!'},
+    B:{sc:'친구에게 "민수와 지나는 시장에서 사과를 사요"처럼 길게 말하고 싶은데, 말이 길어지니 순서가 뒤엉켰어요.',
+      art:{type:'blocks',label:'어디서·언제는 맨 뒤',rows:[{tag:'한국어',parts:[['민수와 지나는','who'],['시장에서','extra'],['사과를','what'],['사요','do']]},{tag:'영어',parts:[['Minsu and Jina','who'],['buy','do'],['apples','what'],['at the market','extra']]}]},
+      cp:'앞부분은 그대로예요. "어디서·언제"는 맨 뒤에 붙여요.',
+      s:[['Minsu and Jina buy apples at the market.','민수와 지나는 시장에서 사과를 사요.'],['My friends and I drink coffee here.','친구들과 저는 여기서 커피를 마셔요.'],['Jina and Minsu eat lunch at noon.','지나와 민수는 정오에 점심을 먹어요.'],['We open the big window every morning.','우리는 매일 아침 큰 창문을 열어요.'],['They read books at the library today.','그들은 오늘 도서관에서 책을 읽어요.']],
+      g:[['o',0],['p','"우리는 매일 아침 큰 창문을 열어요."에 맞는 문장은?',['We open the big window every morning.','We every morning open the big window.','Open we the big window every morning.'],0],['o',1],['o',4]],
+      a:'짧은 문장 뒤에 "어디서, 언제"를 붙이면 길어져요. 앞부분 순서는 그대로예요.',
+      rs:{kind:'한국어에 없어서',text:'많은 분이 "어디서·언제"를 앞에 넣고 싶어 해요. 한국어에서는 그 말이 앞쪽에 오는 일이 많아서 그럴 수 있어요.'}},
+    B1:{sc:'한 문장을 말하고 나서 다음 문장이 바로 나오지 않아 멈췄어요. 같은 순서로 한 번 더 말하면 돼요.',
+      art:{type:'blocks',label:'두 문장도 같은 순서',rows:[{tag:'첫 문장',parts:[['We','who'],['open','do'],['the window','what']]},{tag:'다음 문장',parts:[['We','who'],['drink','do'],['coffee','what'],['here','extra']]}]},
+      cp:'두 문장 모두 "누가 → 한다 → 무엇을"이에요. 틀에 단어만 바꿔 끼우면 돼요.',
+      sets:[[['We open the window.','우리는 창문을 열어요.'],['We drink coffee here.','우리는 여기서 커피를 마셔요.']],[['They eat lunch.','그들은 점심을 먹어요.'],['They read books after lunch.','그들은 점심 후에 책을 읽어요.']]],
+      g:[['o',0],['o',3],['p','두 번째 문장도 같은 틀로 이어 볼까요? "We open the window. We ___ coffee here."',['drink','coffee','here'],0]],
+      a:'한 문장을 말하고, 같은 틀로 한 문장 더. 두 문장이면 대화가 이어져요.'},
+    C:{sc:'카페에서 주문하는데, 첫 문장을 말하고 나니 둘째·셋째 문장이 이어지지 않았어요.',
+      art:{type:'blocks',label:'세 문장 모두 같은 틀',rows:[{tag:'첫째',parts:[['I','who'],['want','do'],['a cup of tea','what']]},{tag:'둘째',parts:[['My friends','who'],['want','do'],['coffee','what']]},{tag:'셋째',parts:[['We','who'],['drink','do'],['them','what'],['here','extra']]}]},
+      cp:'한 상황을 세 문장으로 말해요. 문장마다 "누가 → 한다 → 무엇을"을 지켜요.',
+      sets:[[['I want a cup of tea.','저는 차 한 잔을 원해요.'],['My friends want coffee.','제 친구들은 커피를 원해요.'],['We drink them here.','우리는 여기서 마셔요.']]],
+      pr:'내 상황으로 바꿔 말해 보세요. 예: 내가 먹고 싶은 것, 같이 먹을 사람, 먹을 곳.',
+      g:[['o',0],['o',1],['p','"My friends"는 어느 블록일까요?',['누가','한다','무엇을'],0],['o',2]],
+      a:'세 문장도 같은 틀이에요. 바꿔 끼우기만 하면 상황 하나가 완성돼요.'},
+    C1:{sc:'내 하루를 이야기해 보려는데, 문장마다 처음부터 다시 생각하느라 말이 뚝뚝 끊겼어요.',
+      art:{type:'blocks',label:'연결어가 앞에 와도 틀은 그대로',rows:[{tag:'연결어',parts:[['Then','extra'],['I','who'],['drink','do'],['tea','what']]},{tag:'이어서',parts:[['After that','extra'],['I','who'],['read','do'],['a book','what']]}]},
+      cp:'then, after that 같은 연결어를 앞에 붙여도 틀은 그대로예요. 쉬지 않고 이어 말해 봐요.',
+      sets:[[['I wake up early.','저는 일찍 일어나요.'],['Then I drink tea.','그다음 차를 마셔요.'],['After that I read a book.','그 후에 책을 읽어요.'],['I feel good.','기분이 좋아요.']]],
+      pr:'내 하루를 이 틀로 이어서 말해 보세요. 일어나요 → 먹어요 → 가요. 멈추지 않고 한 번에요.',
+      school:['부사(연결어)','then 같은 말을 학교에서는 "부사"라고 해요. 문장 맨 앞에 와도 "누가 → 한다 → 무엇을" 순서는 그대로예요.'],
+      g:[['o',1],['o',2],['p','연결어는 어디에 올까요?',['문장 맨 앞','문장 맨 뒤 한 곳만','어디든 순서가 뒤바뀌어요'],0]],
+      a:'연결어를 앞에 붙이고 같은 틀로 이어가면, 내 이야기도 술술 나와요.'}
   }
 });

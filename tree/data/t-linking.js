@@ -1,24 +1,47 @@
-ET.topics.push({
-  id:'연음',slug:'linking',n:2,sub:'붙여서 지나가요',icon:'linking',bg:'#e3efe7',
+/* 연음(발음 섹션). 단계 기준: A 두 단어가 붙는 곳 하나 / A1 붙는 곳이 둘 / B 문장 속에서 붙기 / B1 소리가 바뀌거나 약해지는 것(want to, did you) / C 문장 전체 흐름 속의 연음 / C1 줄여 말하는 자연스러운 속도(gonna, wanna). 이어지는 곳은 철자 규칙으로 어림해 표시(확인 필요) */
+ET.addTopic({
+  id:'연음',slug:'linking',n:21,section:'sound',mini:'link',sub:'붙여서 지나가요',icon:'linking',bg:'#e3efe7',
   stuck:'아는 단어인데 상대가 말하면 못 알아듣겠어요. 단어가 붙어서 지나가요.',
-  levels:{
-    A:{
-      scene:'영어를 들으면 단어들이 한 덩어리로 붙어서 휙 지나가 버려요. 글로 보면 아는 말인데 들으면 모르겠어요.',
+  reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 단어를 하나씩 끊어서 배웠을 수 있어요. 이어서 말하는 법은 따로 배울 기회가 적었을 수 있어요.'},
+  lv:{
+    A:{sc:'영어를 들으면 두 단어가 한 덩어리로 붙어서 휙 지나가 버려요. 글로 보면 아는 말인데 들으면 모르겠어요.',
+      art:{type:'link',words:['Turn','it'],links:[1]},
+      cp:'주황 선이 있는 곳은 이어져요. 글자는 따로여도 입에서는 한 덩어리로 흘러요.',
+      s:[['Turn it, please.','그것을 돌려 주세요.'],['Pick it, please.','그것을 골라 주세요.'],['Take it home.','그것을 집에 가져가세요.'],['Check it now.','지금 그것을 확인하세요.'],['Look at me.','저를 보세요.']],
+      g:[['o',0],['p','"Take it home."에서 이어지기 쉬운 곳은 어디일까요?',['Take 와 it 사이','it 와 home 사이','둘 다'],0],['o',4],['p','"Pick it"은 어떻게 말하면 편할까요?',['pick 과 it 을 따로 끊어서','한 덩어리처럼 이어서'],1]],
+      a:'아는 단어가 안 들리는 건 귀가 약해서가 아니에요. 두 단어가 이어져서 모양이 달라 보일 뿐이에요.'},
+    A1:{sc:'"Turn it off"처럼 세 단어가 줄줄이 이어지면 더 빨리 지나가서, 어디가 끝인지 놓쳐 버렸어요.',
       art:{type:'link',words:['Turn','it','off'],links:[1,1]},
-      caption:'단어 사이가 이어지는 곳을 주황 선으로 표시했어요. 글자는 따로여도 입에서는 한 덩어리로 흘러요.',
-      sentences:[
-        {en:'Turn it off.',ko:'그것을 꺼요.',link:{words:['Turn','it','off'],links:[1,1]}},
-        {en:'Put it on.',ko:'그것을 입어요.',link:{words:['Put','it','on'],links:[1,1]}},
-        {en:'Not at all.',ko:'전혀 아니에요.',link:{words:['Not','at','all'],links:[1,1]}},
-        {en:'Come on in.',ko:'어서 들어오세요.',link:{words:['Come','on','in'],links:[1,1]}},
-        {en:'I like it a lot.',ko:'저는 그게 많이 좋아요.',link:{words:['I','like','it','a','lot'],links:[0,1,1,0]}}],
-      games:[
-        {t:'order',ko:'그것을 꺼요.',words:['Turn','it','off']},
-        {t:'order',ko:'그것을 입어요.',words:['Put','it','on']},
-        {t:'pick',q:'"Not at all."에서 이어서 말하기 쉬운 곳은 어디일까요?',opts:['Not 과 at 사이','at 과 all 사이','두 곳 모두'],a:2},
-        {t:'pick',q:'"Come on in."은 어떻게 말하면 편할까요?',opts:['한 덩어리로 이어서','한 단어씩 뚝뚝 끊어서'],a:0}],
-      aha:'아는 단어가 안 들리는 건 귀가 약해서가 아니에요. 단어가 이어져서 모양이 달라 보일 뿐이에요.',
-      reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 단어를 하나씩 끊어서 배웠을 수 있어요. 이어서 말하는 법은 따로 배울 기회가 적었을 수 있어요.'}
-    }
+      cp:'이어지는 곳이 둘이에요. 세 단어가 한 덩어리처럼 흘러요.',
+      s:[['Please turn it off now.','지금 그것을 꺼 주세요.'],['Let me check it out.','제가 그것을 확인해 볼게요.'],['I will pick it up.','제가 그것을 집을게요.'],['Can I put it on?','그것을 입어 봐도 될까요?'],['We take it out now.','지금 그것을 꺼내요.']],
+      g:[['o',2],['p','"Check it out."에서 이어지는 곳은 몇 군데일까요?',['한 곳','두 곳','없어요'],1],['o',3],['p','"Pick it up."을 말할 때 좋은 방법은?',['세 단어를 한 덩어리로','한 단어씩 또박또박 끊어서'],0]],
+      a:'붙는 곳이 둘이어도 괜찮아요. 한 덩어리로 기억하면 귀가 열려요.'},
+    B:{sc:'문장 안에서는 연음이 더 빨리 지나가서, "Can you pick it up for me?"의 가운데를 통째로 놓쳤어요.',
+      art:{type:'link',rows:[{text:'Can you pick it up for me?'}]},
+      cp:'문장 속에서도 이어지는 곳은 같아요. 주황 선이 있는 곳을 먼저 찾아봐요.',
+      s:[['Can you pick it up for me?','저를 위해 그것을 집어 주실래요?'],['Could you turn it off for me?','저를 위해 그것을 꺼 주시겠어요?'],['I will check it out after lunch.','점심 먹고 그것을 확인해 볼게요.'],['Please take it out of the bag.','그것을 가방에서 꺼내 주세요.'],['Can I put it on after lunch?','점심 먹고 그것을 입어 봐도 될까요?']],
+      g:[['o',0],['o',3],['p','문장 속에서도 "pick it up"은 이어질까요?',['네, 이어지는 곳이 있어요','아니요, 항상 끊어요'],0],['o',4]],
+      a:'문장이 길어져도 이어지는 곳은 같아요. 덩어리를 찾으면 문장이 들려요.'},
+    B1:{sc:'"want to"와 "did you"는 글자 그대로 들리지 않아서, 두 문장 대화가 이어질 때마다 놓쳤어요.',
+      art:{type:'link',rows:[{words:['want','to'],links:[3]},{words:['did','you'],links:[2]}]},
+      cp:'초록 선은 소리가 바뀌는 곳, 점선은 약해지는 곳이에요. 이어서 말하다 보면 자연스럽게 변해요.',
+      sets:[[['What do you want to eat?','무엇을 먹고 싶어요?'],['I want to eat noodles.','저는 국수를 먹고 싶어요.']],[['Did you eat lunch?','점심 드셨어요?'],['Did you like it?','맛있게 드셨어요?']]],
+      g:[['o',0],['p','"want to"를 편하게 말할 때 달라지는 것은?',['to 가 가볍고 짧아져요','want 가 길어져요','두 단어가 멀어져요'],0],['o',2],['p','"did you"를 빠르게 말하면?',['d 와 y 가 어울려서 소리가 바뀌어요','y 가 두 번 나와요','소리가 아예 없어져요'],0]],
+      a:'글자와 소리가 다를 수 있어요. 바뀌는 곳을 알면 놀라지 않아요.'},
+    C:{sc:'카페에서 점원이 세 문장을 연달아 말하는데, 단어 사이가 모두 이어져서 한 덩어리로만 들렸어요.',
+      art:{type:'link',rows:[{text:'Can I have a cup of tea?'}]},
+      cp:'한 상황의 세 문장 모두 이어지는 곳이 여러 군데예요. 전체 흐름을 한 숨에 말해 봐요.',
+      sets:[[['Can I have a cup of tea?','차 한 잔 주실래요?'],['Could you put it in a bag?','그걸 봉지에 담아 주실래요?'],['I will take it out of here.','제가 이걸 여기서 가져갈게요.']]],
+      pr:'내가 카페에서 할 말을 세 문장으로 말해 보세요. 쉬지 않고 한 숨에요.',
+      g:[['o',0],['p','"Could you put it in a bag?"에서 이어지는 곳이 가장 많은 부분은?',['put it in a','Could you','a bag'],0],['o',1],['o',2]],
+      a:'연음은 단어 하나가 아니라 문장 전체의 흐름이에요. 흐름을 타면 따라가기 쉬워요.'},
+    C1:{sc:'원어민이 "I\'m gonna call you later"처럼 줄여서 말하면 처음 들어 보는 말처럼 들려서 놀랐어요.',
+      art:{type:'cards',label:'줄여 말하는 자연스러운 속도',items:[{icon:'arrowBack',big:'going to → gonna',small:'~할 거예요'},{icon:'arrowBack',big:'want to → wanna',small:'~하고 싶어요'},{icon:'arrowBack',big:'got to → gotta',small:'~해야 해요'}]},
+      cp:'편한 말투에서는 두 단어를 줄여서 한 단어처럼 말해요. 알아듣는 것이 먼저, 따라 하는 건 천천히요.',
+      sets:[[["I'm going to visit my sister.",'저는 여동생을 만날 거예요.'],['I want to see her new house.','저는 동생의 새 집을 보고 싶어요.'],['We are going to cook dinner.','우리는 저녁을 만들 거예요.'],['Then I have to go home.','그다음 저는 집에 가야 해요.']]],
+      pr:'내 계획을 이 틀로 말해 보세요. I am going to ... / I want to ... 를 쉬지 않고요.',
+      school:['축약','"gonna"는 편한 말투예요. 글이나 정중한 자리에서는 going to 라고 써요. 이렇게 줄여 말하는 것을 학교에서는 "축약"이라고 해요.'],
+      g:[['o',0],['p','"gonna"는 어떤 말을 줄인 걸까요?',['going to','get to','good to'],0],['p','"wanna"는 어떤 말을 줄인 걸까요?',['want to','went to','wait to'],0],['o',1]],
+      a:'줄임말은 이어 말하기의 끝이에요. 알아듣는 귀를 먼저, 입은 천천히 따라와요.'}
   }
 });

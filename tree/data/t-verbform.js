@@ -1,28 +1,42 @@
-ET.topics.push({
+/* 동사 변형. 단계: A 자주 쓰는 지난 일 말 모양(go→went 등) / A1 한 가지 덧붙인 지난 일 / B 어디서·언제를 붙인 지난 일 / B1 어제 일 두 문장 잇기 / C 어제 하루 세 문장 / C1 지난 여행 이야기 */
+ET.addTopic({
   id:'동사 변형',slug:'verbform',n:7,sub:'go와 went',icon:'verbform',bg:'#e3efe7',
   stuck:'"어제 집에 갔어요"를 말하려는데 go가 어떻게 바뀌는지 몰라요.',
-  levels:{
-    A:{
-      scene:'"어제 집에 갔어요"라고 하고 싶은데, go를 그냥 말하면 될지 바꿔야 할지 몰라 멈췄어요.',
-      art:{type:'cards',label:'지난 일이면 모양이 바뀌는 말',items:[
-        {icon:'arrowBack',big:'go → went',small:'가요 → 갔어요'},
-        {icon:'arrowBack',big:'eat → ate',small:'먹어요 → 먹었어요'},
-        {icon:'arrowBack',big:'come → came',small:'와요 → 왔어요'},
-        {icon:'arrowBack',big:'see → saw',small:'봐요 → 봤어요'}]},
-      caption:'지난 일을 말할 때 모양이 바뀌는 말이 있어요. 자주 쓰는 몇 개만 알아도 충분해요.',
-      sentences:[
-        {en:'I went home.',ko:'저는 집에 갔어요.'},
-        {en:'We ate lunch.',ko:'우리는 점심을 먹었어요.'},
-        {en:'She came early.',ko:'그녀는 일찍 왔어요.'},
-        {en:'I saw a bird.',ko:'저는 새를 봤어요.'},
-        {en:'They went out.',ko:'그들은 나갔어요.'}],
-      games:[
-        {t:'pick',q:'어제 집에 갔어요. Yesterday I ___ home.',opts:['go','went'],a:1},
-        {t:'pick',q:'오늘 집에 가요. Today I ___ home.',opts:['go','went'],a:0},
-        {t:'order',ko:'우리는 점심을 먹었어요.',words:['We','ate','lunch']},
-        {t:'pick',q:'"먹었어요"는 어느 쪽일까요? I ___ lunch yesterday.',opts:['eat','ate'],a:1}],
-      aha:'지난 일이면 모양이 바뀌는 말이 있어요. 하나씩 만나 보면 돼요.',
-      reason:{kind:'영어 안에도 예외가 있어서',text:'많은 분이 어려워해요. 영어에도 규칙대로 바뀌지 않는 말이 있어서 그럴 수 있어요.'}
-    }
+  art:{type:'cards',label:'지난 일이면 모양이 바뀌는 말',items:[{icon:'arrowBack',big:'go → went',small:'가요 → 갔어요'},{icon:'arrowBack',big:'eat → ate',small:'먹어요 → 먹었어요'},{icon:'arrowBack',big:'come → came',small:'와요 → 왔어요'},{icon:'arrowBack',big:'see → saw',small:'봐요 → 봤어요'}]},
+  reason:{kind:'영어 안에도 예외가 있어서',text:'많은 분이 어려워해요. 영어에도 규칙대로 바뀌지 않는 말이 있어서 그럴 수 있어요.'},
+  lv:{
+    A:{sc:'"어제 집에 갔어요"라고 하고 싶은데, go를 그냥 말하면 될지 바꿔야 할지 몰라 멈췄어요.',
+      cp:'지난 일을 말할 때 모양이 바뀌는 말이 있어요. 자주 쓰는 몇 개만 알아도 충분해요.',
+      s:[['I went home.','저는 집에 갔어요.'],['We ate lunch.','우리는 점심을 먹었어요.'],['She came early.','그녀는 일찍 왔어요.'],['I saw a bird.','저는 새를 봤어요.'],['They went out.','그들은 나갔어요.']],
+      g:[['p','어제 집에 갔어요. Yesterday I ___ home.',['go','went'],1],['p','오늘 집에 가요. Today I ___ home.',['go','went'],0],['o',1],['p','"먹었어요"는 어느 쪽일까요? I ___ lunch yesterday.',['eat','ate'],1]],
+      a:'지난 일이면 모양이 바뀌는 말이 있어요. 하나씩 만나 보면 돼요.'},
+    A1:{sc:'"저는 어제 아주 늦게 집에 갔어요"처럼 말이 하나 붙으니 went를 쓸 자신이 없어졌어요.',
+      cp:'말이 하나 더 붙어도 지난 일이면 같은 모양을 써요. 뒤에 한 가지만 덧붙여요.',
+      s:[['I went home very late.','저는 아주 늦게 집에 갔어요.'],['We ate lunch at noon.','우리는 정오에 점심을 먹었어요.'],['She came to my house.','그녀는 우리 집에 왔어요.'],['I saw a big bird there.','저는 거기서 큰 새를 봤어요.'],['They went out after lunch.','그들은 점심 후에 나갔어요.']],
+      g:[['o',0],['p','"They ___ out after lunch." 나갔어요',['go','went'],1],['o',2],['p','"We ___ lunch at noon." 먹었어요',['eat','ate'],1]],
+      a:'뒤에 무엇이 붙어도 지난 일의 모양은 같아요.'},
+    B:{sc:'"어제 시장에 가서 사과를 샀어요"처럼 길게 말하려니, 두 번째 말은 모양을 바꾸지 않았어요.',
+      cp:'지난 일은 한 문장 안의 모든 말을 같은 시간으로 말해요. 어디서·언제는 뒤에 붙여요.',
+      s:[['We went to the market and bought apples.','우리는 시장에 가서 사과를 샀어요.'],['I saw my friend at the station yesterday.','저는 어제 역에서 친구를 봤어요.'],['She came home early and made dinner.','그녀는 일찍 집에 와서 저녁을 만들었어요.'],['They ate lunch at the cafe on Sunday.','그들은 일요일에 카페에서 점심을 먹었어요.'],['We went to the park after lunch yesterday.','우리는 어제 점심 후에 공원에 갔어요.']],
+      g:[['o',0],['p','"We went to the market and ___ apples." 샀어요',['buy','bought'],1],['o',3],['o',2]],
+      a:'지난 일이면 문장 안의 말들을 모두 지난 모양으로 맞춰요.'},
+    B1:{sc:'첫 문장은 went로 말했는데, 둘째 문장에서 다시 평소 모양으로 돌아와 버렸어요.',
+      cp:'어제 일은 두 문장 모두 지난 모양이에요. 시간이 같으면 모양도 같아요.',
+      sets:[[['I went to the market.','저는 시장에 갔어요.'],['I bought some apples.','저는 사과를 좀 샀어요.']],[['We ate lunch together.','우리는 같이 점심을 먹었어요.'],['Then we went home.','그다음 집에 갔어요.']]],
+      g:[['o',0],['p','"We ate lunch. Then we ___ home."',['go','went'],1],['o',3]],
+      a:'어제 이야기는 두 문장 모두 지난 모양. 시간이 같으면 모양도 같아요.'},
+    C:{sc:'어제 하루를 세 문장으로 이야기하려는데, 일어난 일마다 모양이 달라서 문장이 자꾸 끊겼어요.',
+      cp:'어제 한 일 세 가지를 지난 모양으로 이어서 말해요.',
+      sets:[[['Yesterday I woke up early.','어제 저는 일찍 일어났어요.'],['I made breakfast and ate it.','저는 아침을 만들어서 먹었어요.'],['Then I went to work.','그다음 일하러 갔어요.']]],
+      pr:'어제 한 일을 세 문장으로 말해 보세요. 일어났어요 → 먹었어요 → 갔어요.',
+      g:[['o',0],['p','"I ___ breakfast and ate it." 만들었어요',['make','made'],1],['o',2],['o',1]],
+      a:'세 가지 일을 지난 모양으로 이으면 어제 하루가 이야기가 돼요.'},
+    C1:{sc:'지난 여행 이야기를 하려는데, 보고 먹고 만난 일이 이어지면서 모양을 맞추기 어려웠어요.',
+      cp:'일어난 일의 순서대로, 모두 지난 모양으로 이어 말해요.',
+      sets:[[['Last week I went to Busan.','지난주에 저는 부산에 갔어요.'],['I saw the sea and ate fresh fish.','저는 바다를 보고 싱싱한 생선을 먹었어요.'],['My friends came too.','제 친구들도 왔어요.'],['We had a great time.','우리는 즐거운 시간을 보냈어요.']]],
+      pr:'지난 여행이나 지난 주말 이야기를 순서대로 이어서 말해 보세요.',
+      school:['불규칙 동사','go→went처럼 모양이 규칙 없이 바뀌는 말을 학교에서는 "불규칙 동사"라고 해요. 많이 쓰는 것부터 하나씩 익히면 돼요.'],
+      g:[['o',1],['p','"We ___ a great time." 즐거운 시간을 보냈어요',['have','had'],1],['o',3]],
+      a:'일어난 순서대로 지난 모양으로 이으면 여행 이야기가 완성돼요.'}
   }
 });

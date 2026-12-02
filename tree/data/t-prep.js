@@ -1,50 +1,41 @@
-ET.topics.push({
+/* 전치사. 단계: A in/on/at 장소 그림 / A1 장소 + 꾸미는 말 하나 / B 시간(at 시각·on 요일·in 긴 때)까지 붙이기 / B1 위치 한 문장 + 시간 한 문장 잇기 / C 만나기 상황 세 문장 / C1 내 동네·하루 이야기 */
+ET.addTopic({
   id:'전치사',slug:'prep',n:3,sub:'in, on, at',icon:'prep',bg:'#e3efe7',
   stuck:'"책이 탁자 위에 있어요"를 말하려는데 in, on, at 중 무엇을 써야 할지 몰라요.',
-  levels:{
-    A:{
-      scene:'"열쇠는 가방 안에 있어요"라고 말하려는데, in인지 on인지 at인지 몰라서 말을 못 했어요.',
-      art:{type:'prep',which:'all'},
-      caption:'in은 상자 속, on은 탁자 위, at은 지도의 한 점이에요. 그림으로 기억해요.',
-      sentences:[
-        {en:"It's in the box.",ko:'그것은 상자 안에 있어요.'},
-        {en:"It's on the table.",ko:'그것은 탁자 위에 있어요.'},
-        {en:"I'm at the station.",ko:'저는 역에 있어요.'},
-        {en:"It's in my bag.",ko:'그것은 제 가방 안에 있어요.'},
-        {en:"I'm at home.",ko:'저는 집에 있어요.'}],
-      games:[
-        {t:'pick',q:'공이 상자 속에 있어요. It\'s ___ the box.',opts:['in','on','at'],a:0},
-        {t:'pick',q:'책이 탁자 위에 있어요. It\'s ___ the table.',opts:['in','on','at'],a:1},
-        {t:'pick',q:'저는 지도에서 "역"이라는 한 점에 있어요. I\'m ___ the station.',opts:['in','on','at'],a:2},
-        {t:'order',ko:'저는 집에 있어요.',words:["I'm",'at','home']}],
-      aha:'in은 속, on은 위, at은 한 점. 그림으로 기억해요.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 헷갈려해요. 한국어에서는 "에" 하나가 세 가지를 모두 맡는 일이 많아서 그럴 수 있어요.'}
-    },
-    B:{
-      scene:'"제 전화기는 빨간 가방 안에 있어요", "월요일 7시에 만나요"처럼 길게 말하려니 in·on·at가 또 꼬였어요.',
-      art:{type:'prep',which:'time'},
-      caption:'시간에서도 같아요. at은 한 시각, on은 날짜·요일, in은 긴 때(달·해)예요.',
-      sentences:[
-        {en:'My phone is in the red bag.',ko:'제 전화기는 빨간 가방 안에 있어요.'},
-        {en:'The book is on the kitchen table.',ko:'책은 부엌 탁자 위에 있어요.'},
-        {en:'We meet at seven on Monday.',ko:'우리는 월요일 7시에 만나요.'},
-        {en:'I wake up in the morning.',ko:'저는 아침에 일어나요.'}],
-      games:[
-        {t:'pick',q:'My phone is ___ the red bag.',opts:['in','on','at'],a:0},
-        {t:'pick',q:'We meet ___ seven. (7시, 한 시각)',opts:['in','on','at'],a:2},
-        {t:'order',ko:'책은 부엌 탁자 위에 있어요.',words:['The','book','is','on','the','kitchen','table']}],
-      aha:'자리도 때도 같은 그림이에요. 속은 in, 위·요일은 on, 한 점은 at.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 시간 앞에서도 헷갈려요. 한국어는 "에" 하나로 되는 일이 많아서 그럴 수 있어요.'}
-    },
-    C:{
-      scene:'친구에게 내 위치와 만날 시간을 두 문장으로 알려 주려는데, 둘째 문장이 이어지지 않았어요.',
-      art:{type:'prep',which:'all'},
-      caption:'위치 한 문장, 시간 한 문장. 같은 그림을 떠올리며 이어서 말해요.',
-      sets:[
-        {en:['My keys are in my bag.','My bag is on the table.'],ko:'제 열쇠는 가방 안에 있어요. 제 가방은 탁자 위에 있어요.'},
-        {en:["I'm at the station now.",'We meet at seven.'],ko:'저는 지금 역에 있어요. 우리는 7시에 만나요.'}],
-      school:{term:'전치사',text:'in, on, at 같은 말을 학교에서는 "전치사"라고 해요. 이름은 몰라도 그림으로 고르면 충분해요.'},
-      aha:'위치 한 문장, 시간 한 문장. 그림만 떠올리면 두 문장이 이어져요.'
-    }
+  reason:{kind:'한국어에 없어서',text:'많은 분이 헷갈려해요. 한국어에서는 "에" 하나가 여러 가지를 맡는 일이 많아서 그럴 수 있어요.'},
+  lv:{
+    A:{sc:'"열쇠는 가방 안에 있어요"라고 말하려는데, in인지 on인지 at인지 몰라서 말을 못 했어요.',
+      art:{type:'prep',which:'all'},cp:'in은 상자 속, on은 탁자 위, at은 지도의 한 점이에요. 그림으로 기억해요.',
+      s:[["It's in the box.",'그것은 상자 안에 있어요.'],["It's on the table.",'그것은 탁자 위에 있어요.'],["I'm at the station.",'저는 역에 있어요.'],["It's in my bag.",'그것은 제 가방 안에 있어요.'],["I'm at home.",'저는 집에 있어요.']],
+      g:[['p',"공이 상자 속에 있어요. It's ___ the box.",['in','on','at'],0],['p',"책이 탁자 위에 있어요. It's ___ the table.",['in','on','at'],1],['p',"저는 지도에서 \"역\"이라는 한 점에 있어요. I'm ___ the station.",['in','on','at'],2],['o',4]],
+      a:'in은 속, on은 위, at은 한 점. 그림으로 기억해요.'},
+    A1:{sc:'"빨간 상자 안에 있어요"처럼 꾸미는 말이 하나 붙으니, in·on·at가 또 헷갈렸어요.',
+      art:{type:'prep',which:'all'},cp:'꾸미는 말이 붙어도 그림은 그대로예요. 속은 in, 위는 on, 한 점은 at.',
+      s:[["It's in the red box.",'그것은 빨간 상자 안에 있어요.'],['The pen is on the table.','펜은 탁자 위에 있어요.'],["I'm at the bus stop.",'저는 버스 정류장에 있어요.'],['Your keys are in my bag.','당신 열쇠는 제 가방 안에 있어요.'],['We are at the front door.','우리는 현관문 앞에 있어요.']],
+      g:[['p','The pen is ___ the table. (탁자 위)',['in','on','at'],1],['o',0],['p','We are ___ the front door. (문 앞, 한 점)',['in','on','at'],2],['o',3]],
+      a:'꾸미는 말이 붙어도 그림은 같아요. 속은 in, 위는 on, 한 점은 at.'},
+    B:{sc:'"제 전화기는 빨간 가방 안에 있어요", "월요일 7시에 만나요"처럼 길게 말하려니 in·on·at가 또 꼬였어요.',
+      art:{type:'prep',which:'time'},cp:'시간에서도 같아요. at은 한 시각, on은 날짜·요일, in은 긴 때(달·해)예요.',
+      s:[['My phone is in the red bag today.','제 전화기는 오늘 빨간 가방 안에 있어요.'],['The book is on the kitchen table.','책은 부엌 탁자 위에 있어요.'],['We meet at seven on Monday morning.','우리는 월요일 아침 7시에 만나요.'],['I wake up early in the morning.','저는 아침에 일찍 일어나요.'],['My keys are in the small box.','제 열쇠는 작은 상자 안에 있어요.']],
+      g:[['p','My phone is ___ the red bag today.',['in','on','at'],0],['p','We meet ___ seven. (7시, 한 시각)',['in','on','at'],2],['o',1],['o',3]],
+      a:'자리도 때도 같은 그림이에요. 속은 in, 위·요일은 on, 한 점은 at.'},
+    B1:{sc:'친구에게 내 위치와 만날 시간을 두 문장으로 알려 주려는데, 둘째 문장이 이어지지 않았어요.',
+      art:{type:'prep',which:'all'},cp:'위치 한 문장, 시간 한 문장. 같은 그림을 떠올리며 이어서 말해요.',
+      sets:[[['My keys are in my bag.','제 열쇠는 가방 안에 있어요.'],['My bag is on the table.','제 가방은 탁자 위에 있어요.']],[["I'm at the station now.",'저는 지금 역에 있어요.'],['We meet at seven.','우리는 7시에 만나요.']]],
+      g:[['o',0],['p','"My bag is ___ the table." 가방이 탁자 위에 있어요.',['in','on','at'],1],['o',3]],
+      a:'위치 한 문장, 시간 한 문장. 그림만 떠올리면 두 문장이 이어져요.'},
+    C:{sc:'친구와 만나기로 했는데, 어디에 있고 어디서 볼지 세 문장으로 말하려니 막혔어요.',
+      art:{type:'prep',which:'all'},cp:'지금 있는 곳, 친구가 있는 곳, 만날 곳. 한 상황을 세 문장으로 말해요.',
+      sets:[[["I'm at the bus stop.",'저는 버스 정류장에 있어요.'],['My friend is in the cafe.','제 친구는 카페 안에 있어요.'],['We meet at the door at six.','우리는 6시에 문 앞에서 만나요.']]],
+      pr:'내가 있는 곳, 친구가 있는 곳, 만날 곳을 세 문장으로 말해 보세요.',
+      g:[['o',0],['o',1],['p','"We meet ___ the door ___ six." 문 앞(한 점), 6시(한 시각)',['at … at','in … on','on … in'],0],['o',2]],
+      a:'위치 둘, 약속 하나. 세 문장이면 약속이 완성돼요.'},
+    C1:{sc:'내가 사는 동네와 하루를 이야기하려는데, 장소와 시간을 말할 때마다 전치사에서 멈췄어요.',
+      art:{type:'prep',which:'time'},cp:'장소와 시간을 그림으로 떠올리면 이야기가 끊기지 않아요.',
+      sets:[[['I live in Seoul.','저는 서울에 살아요.'],['My office is on the third floor.','제 사무실은 3층에 있어요.'],['I wait at the bus stop at eight.','저는 8시에 버스 정류장에서 기다려요.'],['I get home in the evening.','저는 저녁에 집에 와요.']]],
+      pr:'내가 사는 곳과 내 하루를 장소·시간으로 이어서 말해 보세요.',
+      school:['전치사','in, on, at처럼 장소나 때 앞에 붙는 말을 학교에서는 "전치사"라고 해요. 이름은 몰라도 그림으로 고르면 충분해요.'],
+      g:[['o',1],['p','"I live ___ Seoul." 큰 도시 안',['in','on','at'],0],['o',2]],
+      a:'장소와 시간을 그림으로 고르면, 내 이야기도 막힘없이 이어져요.'}
   }
 });

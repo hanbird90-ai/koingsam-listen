@@ -1,27 +1,42 @@
-ET.topics.push({
+/* 기본동사. 단계: A get(받다)·take(가져가다·타다)·make(만들다) / A1 한 가지 덧붙이기 / B 어디서·언제 덧붙이기 / B1 두 문장 잇기 / C 아침 상황 세 문장 / C1 일요일 이야기 */
+ET.addTopic({
   id:'기본동사',slug:'basicverbs',n:8,sub:'get, take, make',icon:'basicverbs',bg:'#fdf1de',
   stuck:'"선물을 받았어요", "버스를 타요", "차를 만들어요"가 한 단어씩 안 나와요.',
-  levels:{
-    A:{
-      scene:'"차를 만들어요", "버스를 타요"를 말하려는데, 쉬운 단어 get, take, make 중 무엇인지 몰라 멈췄어요.',
-      art:{type:'cards',label:'get은 나에게 오고, take는 가져가고, make는 만들어요',items:[
-        {icon:'giftIn',big:'get',small:'내게 와요(받다)'},
-        {icon:'bagTake',big:'take',small:'가져가요(타다)'},
-        {icon:'bricks',big:'make',small:'만들어요',hl:1}]},
-      caption:'get은 내게 오는 것, take는 내가 가져가는 것, make는 새로 만드는 것이에요.',
-      sentences:[
-        {en:'I get a gift.',ko:'저는 선물을 받아요.'},
-        {en:'Take the bus.',ko:'버스를 타세요.'},
-        {en:'I make tea.',ko:'저는 차를 만들어요.'},
-        {en:'Take a break.',ko:'좀 쉬세요.'},
-        {en:"Let's make a plan.",ko:'계획을 세워 봐요.'}],
-      games:[
-        {t:'pick',q:'저는 차를 만들어요. I ___ tea.',opts:['get','take','make'],a:2},
-        {t:'pick',q:'버스를 타세요. ___ the bus.',opts:['Get','Take','Make'],a:1},
-        {t:'pick',q:'저는 선물을 받아요. I ___ a gift.',opts:['get','take','make'],a:0},
-        {t:'order',ko:'좀 쉬세요.',words:['Take','a','break']}],
-      aha:'get은 받는 것, take는 가져가는 것, make는 만드는 것. 쉬운 세 단어로 많이 말해요.',
-      reason:{kind:'영어 안에도 예외가 있어서',text:'많은 분이 어려워해요. 같은 단어가 상황마다 다르게 쓰여서 한 가지 뜻으로만 외우면 헷갈릴 수 있어요.'}
-    }
+  art:{type:'cards',label:'get은 나에게 오고, take는 가져가고, make는 만들어요',items:[{icon:'giftIn',big:'get',small:'내게 와요(받다)'},{icon:'bagTake',big:'take',small:'가져가요(타다)'},{icon:'bricks',big:'make',small:'만들어요',hl:1}]},
+  reason:{kind:'영어 안에도 예외가 있어서',text:'많은 분이 어려워해요. 같은 단어가 상황마다 다르게 쓰여서 한 가지 뜻으로만 외우면 헷갈릴 수 있어요.'},
+  lv:{
+    A:{sc:'"차를 만들어요", "버스를 타요"를 말하려는데, 쉬운 단어 get, take, make 중 무엇인지 몰라 멈췄어요.',
+      cp:'get은 내게 오는 것, take는 내가 가져가는 것, make는 새로 만드는 것이에요.',
+      s:[['I get a gift.','저는 선물을 받아요.'],['Take the bus.','버스를 타세요.'],['I make tea.','저는 차를 만들어요.'],['Take a break.','좀 쉬세요.'],["Let's make a plan.",'계획을 세워 봐요.']],
+      g:[['p','저는 차를 만들어요. I ___ tea.',['get','take','make'],2],['p','버스를 타세요. ___ the bus.',['Get','Take','Make'],1],['p','저는 선물을 받아요. I ___ a gift.',['get','take','make'],0],['o',3]],
+      a:'get은 받는 것, take는 가져가는 것, make는 만드는 것. 쉬운 세 단어로 많이 말해요.'},
+    A1:{sc:'"저는 오늘 멋진 선물을 받았어요"처럼 말이 길어지니, get·take·make가 다시 헷갈렸어요.',
+      cp:'말이 길어져도 뜻은 같아요. 받으면 get, 가져가면 take, 만들면 make.',
+      s:[['I get a nice gift today.','저는 오늘 멋진 선물을 받아요.'],['Take the bus to the station.','역까지 버스를 타세요.'],['I make hot tea every morning.','저는 매일 아침 뜨거운 차를 만들어요.'],["Let's take a short break.",'잠깐 쉬어요.'],["Let's make a plan for dinner.",'저녁 계획을 세워 봐요.']],
+      g:[['o',2],['p','"역까지 버스를 타세요." ___ the bus to the station.',['Get','Take','Make'],1],['o',3],['p','"저녁 계획을 세워 봐요." Let\'s ___ a plan.',['get','take','make'],2]],
+      a:'받는 건 get, 가져가는 건 take, 만드는 건 make. 길어져도 같아요.'},
+    B:{sc:'"매일 아침 가족을 위해 차를 만들어요"처럼 누구를 위해·언제까지 붙이니 make인지 get인지 헷갈렸어요.',
+      cp:'어디서·언제를 붙여도 동사는 그대로예요. 뒤에 붙이기만 해요.',
+      s:[['I get a call from my sister every day.','저는 매일 여동생에게 전화를 받아요.'],['I take the bus to work every morning.','저는 매일 아침 버스를 타고 출근해요.'],['We take a short break at three o\'clock.','우리는 3시에 잠깐 쉬어요.'],['I make tea for my family every morning.','저는 매일 아침 가족을 위해 차를 만들어요.'],["Let's make a plan for dinner tonight.",'오늘 저녁 계획을 세워 봐요.']],
+      g:[['o',1],['p','"I ___ tea for my family every morning." 만들어요',['get','take','make'],2],['o',2],['p','"I ___ a call from my sister every day." 전화를 받아요',['get','take','make'],0]],
+      a:'덧붙이는 말이 늘어도 get·take·make는 그대로예요.'},
+    B1:{sc:'첫 문장에서 make를 말하고, 둘째 문장에서 가져가는 것을 말하려니 take가 바로 안 나왔어요.',
+      cp:'만들고(make) 가져가고(take), 받고(get) 가져가요. 두 문장이 하나의 장면이에요.',
+      sets:[[['I make tea every morning.','저는 매일 아침 차를 만들어요.'],['I take it to my desk.','저는 그것을 제 책상으로 가져가요.']],[['I get a gift from my friend.','저는 친구에게 선물을 받아요.'],['I take it home.','저는 그것을 집에 가져가요.']]],
+      g:[['o',0],['p','"I make tea. I ___ it to my desk." 가져가요',['get','take','make'],1],['o',2]],
+      a:'만들고 가져가고, 받고 가져가고. 기본동사 둘이 한 장면을 이어 줘요.'},
+    C:{sc:'아침 일과를 세 문장으로 말하려는데, 일어나서 만들고 타는 동작마다 알맞은 동사가 안 떠올랐어요.',
+      cp:'받아요(get), 만들어요(make), 타요(take). 아침 하루를 세 문장으로 말해요.',
+      sets:[[['I get up at seven.','저는 7시에 일어나요.'],['I make breakfast for my family.','저는 가족을 위해 아침을 만들어요.'],['Then I take the bus to work.','그다음 버스를 타고 출근해요.']]],
+      pr:'내 아침을 get, make, take 가운데 두 개 이상 써서 세 문장으로 말해 보세요.',
+      g:[['o',0],['o',1],['p','"Then I ___ the bus to work." 타요',['get','take','make'],1],['o',2]],
+      a:'일어나고 만들고 타고. 쉬운 세 동사로 아침이 완성돼요.'},
+    C1:{sc:'일요일 이야기를 길게 하려는데, 만들고 받고 가져가는 일이 이어지니 동사가 뒤섞였어요.',
+      cp:'장면이 바뀔 때마다 알맞은 기본동사를 골라 이야기를 이어요.',
+      sets:[[['On Sundays I make a big lunch.','일요일에는 큰 점심을 만들어요.'],['My friends get my message and come.','친구들은 제 메시지를 받고 와요.'],['We take a long walk after lunch.','우리는 점심 후에 오래 산책해요.'],['I get home late and happy.','저는 늦게, 그리고 행복하게 집에 와요.']]],
+      pr:'내 주말 이야기를 get, take, make를 섞어 이어서 말해 보세요.',
+      school:['기본동사(가벼운 동사)','get, take, make처럼 뜻이 넓은 쉬운 동사를 학교에서는 "기본동사" 또는 "가벼운 동사"라고 불러요. 덩어리 표현으로 익히면 편해요.'],
+      g:[['o',1],['p','"We ___ a long walk after lunch." 산책해요',['get','take','make'],1],['o',0]],
+      a:'쉬운 동사 셋으로 장면을 이으면, 어려운 단어 없이도 이야기가 돼요.'}
   }
 });

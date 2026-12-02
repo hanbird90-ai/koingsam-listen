@@ -17,7 +17,15 @@
   hc.onclick=function(){contrast(get('et_hc')=='1'?'0':'1')};contrast(get('et_hc')||'0');
 
   var TOPICS=function(){return ET.topics};
-  var LV={A:'입 떼기',B:'문장 늘리기',C:'말하기'},LVN={A:'입 떼기: 3~5단어. 그림을 먼저 봐요.',B:'문장 늘리기: 6~9단어로 길게 말해요.',C:'말하기: 두 문장을 이어서 말해요.'};
+  var LEVELS=ET.LEVELS,LVD=ET.LV,lvl=ET.lvLabel;
+  function done(){return getJ('et_done',{})}
+  function markDone(id,L){var d=done();d[id]=d[id]||[];if(d[id].indexOf(L)<0){d[id].push(L);setJ('et_done',d)}}
+  function isDone(id,L){return (done()[id]||[]).indexOf(L)>=0}
+  function testKey(){var v=get('et_test');return LEVELS.indexOf(v)>=0?v:null}
+  function myKey(){return testKey()||'A'}
+  function treeStage(){var b=testKey()?LEVELS.indexOf(testKey())+1:0,d=done();Object.keys(d).forEach(function(id){d[id].forEach(function(L){b=Math.max(b,LEVELS.indexOf(L)+1)})});return b}
+  function nearest(t,key){for(var i=LEVELS.indexOf(key);i>=0;i--)if(t.levels[LEVELS[i]])return LEVELS[i];for(i=0;i<6;i++)if(t.levels[LEVELS[i]])return LEVELS[i];return 'A'}
+  function sound(t){return t.section==='sound'}
   var S=ET.site||{};
   var hasReviews=function(){return S.reviews&&S.reviews.length};
   var hasTeacher=function(){return !!(S.teacher&&(S.teacher.name||(S.teacher.text&&S.teacher.text.length)))};
@@ -30,10 +38,9 @@
     unstuck:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.8M12 17v.01"/>',
     madang:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
     test:'<path d="M5 20V11M12 20V5M19 20v-6"/>',
-    class:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3"/>'};
+    sound:'<path d="M4 12c0-4 4-7 8-7s8 3 8 7-4 7-8 7c-1.5 0-3-.4-4-1l-4 1.5 1-3.5c-.7-1-1-2.5-1-4z"/>'};
   function buildBar(){
-    var items=[['course','코스'],['unstuck','막힘 풀기'],['madang','오늘의 마당'],['test','레벨테스트']];
-    if(hasClass())items.push(['class','수업·교재']);
+    var items=[['course','코스'],['unstuck','막힘 풀기'],['sound','발음'],['madang','오늘의 마당'],['test','레벨테스트']];
     bar.innerHTML=items.map(function(i){return '<a href="#'+i[0]+'" data-k="'+i[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[i[0]]+'</svg>'+i[1]+'</a>'}).join('');
   }
   function mark(k){bar.querySelectorAll('a').forEach(function(a){if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
@@ -93,11 +100,11 @@
     });
     return d;
   }
-  function games(list){
+  function games(list,onAll){
     var w=document.createElement('div'),n=0,pr=document.createElement('p');pr.className='prog';pr.setAttribute('aria-live','polite');
-    function upd(){pr.textContent=n>=list.length?'놀이 끝! 잘하셨어요.':'놀이 '+n+'/'+list.length}
+    function upd(){pr.textContent=n>=list.length?'놀이 끝! 통했어요!':'놀이 '+n+'/'+list.length}
     upd();w.appendChild(pr);
-    list.forEach(function(g,i){w.appendChild((g.t==='order'?gameOrder:gamePick)(g,i+1,function(){n++;upd()}))});
+    list.forEach(function(g,i){w.appendChild((g.t==='order'?gameOrder:gamePick)(g,i+1,function(){n++;upd();if(n>=list.length&&onAll)onAll()}))});
     return w;
   }
 
@@ -108,7 +115,7 @@
     name:'<svg viewBox="0 0 160 200" aria-hidden="true"><rect x="22" y="60" width="116" height="70" rx="20" fill="#fff" stroke="#173b2a" stroke-width="3"/><path d="M50 130l-8 22 26-22" fill="#fff" stroke="#173b2a" stroke-width="3" stroke-linejoin="round"/><text x="80" y="104" text-anchor="middle" font-size="26" font-weight="800" fill="#173b2a" font-family="Pretendard Variable,Pretendard,sans-serif">Amy</text></svg>',
     menu:'<svg viewBox="0 0 160 200" aria-hidden="true"><circle cx="80" cy="104" r="54" fill="#f6b877" stroke="#173b2a" stroke-width="3"/><path d="M80 104V50M80 104l47 27M80 104L33 131" stroke="#173b2a" stroke-width="3"/><circle cx="80" cy="104" r="10" fill="#fff" stroke="#173b2a" stroke-width="3"/><path d="M72 40l8 14 8-14z" fill="#e9893f" stroke="#173b2a" stroke-width="3" stroke-linejoin="round"/></svg>'};
   var MADANG=[['zodiac','띠 운세','오늘의 한 줄(재미로)','#fdf1de'],['name','내 영어 이름','이름 지어 보기','#e3efe7'],['menu','메뉴 룰렛','오늘 뭐 먹지','#fdf1de']];
-  function topicCard(t){return '<a class="pc" href="#t/'+esc(t.id)+'"><div class="pic" style="background:'+t.bg+'">'+ART.card(t.icon)+'</div><div class="cap"><b>'+esc(t.id)+'</b><span>'+esc(t.sub)+'</span></div></a>'}
+  function topicCard(t,L){return '<a class="pc" href="#t/'+esc(t.id)+(L?'/'+L:'')+'"><div class="pic" style="background:'+t.bg+'">'+ART.card(t.icon)+'</div><div class="cap"><b>'+esc(t.id)+(L&&isDone(t.id,L)?' ✓':'')+'</b><span>'+esc(t.sub)+'</span></div></a>'}
   function stampBox(){
     var st=getJ('et_stamps',[]),td=today(),d=new Date(),y=d.getFullYear(),m=d.getMonth(),last=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
     var pre=y+'-'+('0'+(m+1)).slice(-2)+'-',cnt=st.filter(function(x){return x.indexOf(pre)===0}).length,got=st.indexOf(td)>=0,cells='';
@@ -117,42 +124,49 @@
     return '<div class="stamp"><div class="sh"><b>출석 도장</b><span>이번 달 '+cnt+'일 오셨어요</span></div><div class="cal">'+cells+'</div><button class="btn" id="stampbtn"'+(got?' disabled':'')+'>'+(got?'오늘 도장을 찍었어요':'오늘 도장 찍기')+'</button><p class="mute">쉬는 날이 있어도 괜찮아요. 오고 싶을 때 오세요.</p></div>';
   }
   function home(){
-    var h=document.getElementById('tpl-hero').innerHTML;
-    var rows=TOPICS().length?'<h3 class="rowh">많은 분이 막히는 곳</h3><p class="rowp">그림을 보고 하나 골라 보세요.</p><div class="row">'+TOPICS().map(topicCard).join('')+'</div>':'';
+    var h=document.getElementById('tpl-hero').innerHTML,un=TOPICS().filter(function(t){return !sound(t)}),so=TOPICS().filter(sound);
+    var rows=un.length?'<h3 class="rowh">많은 분이 막히는 곳</h3><p class="rowp">그림을 보고 하나 골라 보세요.</p><div class="row">'+un.map(function(t){return topicCard(t)}).join('')+'</div>':'';
+    var snd=so.length?'<h3 class="rowh">발음</h3><p class="rowp">입모양 그림을 보고 따라 해요.</p><div class="row">'+so.map(function(t){return topicCard(t)}).join('')+'</div>':'';
     var mad='<h3 class="rowh">오늘의 마당</h3><p class="rowp">하루 한 번, 가볍게 놀러 오세요.</p><div class="row">'+MADANG.map(function(m){return '<a class="pc" href="#madang/'+m[0]+'"><div class="pic" style="background:'+m[3]+'">'+MIC[m[0]]+'</div><div class="cap"><b>'+m[1]+'</b><span>'+m[2]+'</span></div></a>'}).join('')+'</div>';
-    var links='<div class="links"><a href="#notebook">내 문장첩</a>'+(hasReviews()?'<a href="#review">후기</a>':'')+(hasTeacher()?'<a href="#teacher">선생님 소개</a>':'')+'</div>';
-    view.innerHTML='<section>'+h+'<div class="doors"><a class="door main" href="#challenge"><div class="t"><b>처음부터 시작</b><span>처음이어도 괜찮아요. 7일 첫 문장 챌린지</span></div>'+ARROW+'</a><a class="door" href="#test"><div class="t"><b>나는 어디서 막혔나?</b><span>오래 배웠는데 막혔다면. 3분이면 돼요</span></div>'+ARROW+'</a></div>'+rows+mad+stampBox()+links+'</section>';
+    var links='<div class="links"><a href="#notebook">내 문장첩</a>'+(hasReviews()?'<a href="#review">후기</a>':'')+(hasTeacher()?'<a href="#teacher">선생님 소개</a>':'')+(hasClass()?'<a href="#class">수업·교재</a>':'')+'</div>';
+    view.innerHTML='<section>'+h+'<a class="mychip" href="#test" aria-label="내 단계 알아보기, 레벨테스트로 가기">내 단계: <b>'+ET.lvParen(myKey())+'</b></a><div class="doors"><a class="door main" href="#challenge"><div class="t"><b>처음부터 시작</b><span>처음이어도 괜찮아요. 7일 첫 문장 챌린지</span></div>'+ARROW+'</a><a class="door" href="#test"><div class="t"><b>나는 어디서 막혔나?</b><span>오래 배웠는데 막혔다면. 3분이면 돼요</span></div>'+ARROW+'</a></div>'+rows+snd+mad+stampBox()+links+'</section>';
     var b=document.getElementById('stampbtn');
     if(b)b.onclick=function(){var st=getJ('et_stamps',[]);if(st.indexOf(today())<0){st.push(today());setJ('et_stamps',st)}home();toast('도장 찍었어요. 어서 오세요!')};
   }
 
   /* ---------- 코스 / 막힘 풀기 ---------- */
-  function course(){
-    var h='<h2>코스</h2><p class="lead">한 주제를 세 층으로 만나요. 편한 층에서 시작하세요.</p>'
+  function stageText(st){return st===0?'아직 씨앗이에요. 첫 문장을 말하면 싹이 나요.':'지금은 '+ET.lvParen(LEVELS[st-1])+' 단계까지 자랐어요.'}
+  function course(key){
+    if(key&&ET.LV[key]){
+      var ts=TOPICS().filter(function(t){return t.levels[key]});
+      view.innerHTML='<section><a class="back" href="#course">← 6단계 지도</a><h2>'+lvl(key)+'</h2><p class="lead">'+esc(LVD[key].note)+' 편한 주제부터 골라 보세요.</p><div class="row wrap">'+ts.map(function(t){return topicCard(t,key)}).join('')+'</div></section>';
+      return;
+    }
+    var st=treeStage(),h='<h2>코스</h2><p class="lead">새싹에서 열매까지 6단계예요. 단계는 잠기지 않아요. 편한 곳에서 시작하세요.</p>'
+      +'<div class="mytree"><div class="tp">'+ART.tree(st)+'</div><div class="tt"><b>내 나무</b><span>'+esc(stageText(st))+'</span></div></div>'
+      +'<div class="stages">'+LEVELS.map(function(k,i){var n=TOPICS().filter(function(t){return t.levels[k]}).length;if(!n)return '';return '<a class="stg" href="#course/'+k+'"><div class="sp">'+ART.tree(i+1)+'</div><b>'+lvl(k)+'</b><span>'+esc(LVD[k].note)+'</span><em>주제 '+n+'개</em></a>'}).join('')+'</div>'
       +'<div class="doors"><a class="door" href="#challenge"><div class="t"><b>7일 첫 문장 챌린지</b><span>하루 한 문장, 쉬어도 괜찮아요</span></div>'+ARROW+'</a><a class="door" href="#notebook"><div class="t"><b>내 문장첩</b><span>마음에 든 문장을 모아 둬요</span></div>'+ARROW+'</a></div>';
-    ['A','B','C'].forEach(function(L){
-      var ts=TOPICS().filter(function(t){return t.levels[L]});
-      if(!ts.length)return;
-      h+='<h3 class="rowh">'+L+' '+LV[L]+'</h3><p class="rowp">'+esc(LVN[L].split(': ')[1])+'</p><div class="lk">'+ts.map(function(t){return '<a href="#t/'+esc(t.id)+'/'+L+'"><b>'+esc(t.id)+'</b><span>'+esc(t.sub)+'</span></a>'}).join('')+'</div>';
-    });
     view.innerHTML='<section>'+h+'</section>';
   }
   function unstuck(){
     view.innerHTML='<section><h2>막힘 풀기</h2><p class="lead">이런 적 있나요? 해당되는 곳을 눌러 보세요.</p><div class="stk">'
-      +TOPICS().map(function(t){return '<a href="#t/'+esc(t.id)+'"><b>'+esc(t.id)+'</b><span>'+esc(t.stuck)+'</span></a>'}).join('')+'</div></section>';
+      +TOPICS().filter(function(t){return !sound(t)}).map(function(t){return '<a href="#t/'+esc(t.id)+'"><b>'+esc(t.id)+'</b><span>'+esc(t.stuck)+'</span></a>'}).join('')+'</div></section>';
+  }
+  function soundView(){
+    view.innerHTML='<section><h2>발음</h2><p class="lead">입모양 그림을 보고 따라 해요. 소리 없이도 연습할 수 있어요.</p><div class="row wrap">'+TOPICS().filter(sound).map(function(t){return topicCard(t)}).join('')+'</div></section>';
   }
 
   /* ---------- 주제 화면 ---------- */
   function topicView(id,L){
     var t=topic(id);
     if(!t){location.hash='#home';return}
-    var lvls=['A','B','C'].filter(function(x){return t.levels[x]});
-    if(lvls.indexOf(L)<0)L=lvls[0];
-    var lv=t.levels[L],au=ET.audioList(t),h='';
-    h+='<a class="back" href="#unstuck">← 막힘 풀기</a><h2 tabindex="-1">'+esc(t.id)+'</h2><p class="lead">'+esc(t.sub)+'</p>';
-    if(lvls.length>1)h+='<div class="tabs lv" role="tablist">'+lvls.map(function(x){return '<button role="tab" aria-selected="'+(x===L)+'" data-l="'+x+'">'+x+'<small>'+LV[x]+'</small></button>'}).join('')+'</div>';
-    else h+='<div class="onelv"><b>'+L+'</b> '+LV[L]+'</div>';
-    h+='<p class="lvnote">'+esc(LVN[L])+'</p>';
+    var lvls=LEVELS.filter(function(x){return t.levels[x]});
+    if(!t.levels[L])L=L&&LEVELS.indexOf(L)>=0?nearest(t,L):nearest(t,myKey());
+    var lv=t.levels[L],au=ET.audioList(t),h='',snd=sound(t);
+    h+='<a class="back" href="'+(snd?'#sound':'#unstuck')+'">← '+(snd?'발음':'막힘 풀기')+'</a><h2 tabindex="-1">'+esc(t.id)+'</h2><p class="lead">'+esc(t.sub)+'</p>';
+    if(lvls.length>1)h+='<div class="tabs lv six" role="tablist" aria-label="단계">'+lvls.map(function(x){return '<button role="tab" aria-selected="'+(x===L)+'" data-l="'+x+'">'+lvl(x)+(isDone(t.id,x)?' ✓':'')+'</button>'}).join('')+'</div>';
+    else h+='<div class="onelv"><b>'+L+'</b> '+esc(lvl(L))+'</div>';
+    h+='<p class="lvnote"><b>'+esc(lvl(L))+'</b> · '+esc(LVD[L].note)+'</p>';
     h+='<section class="step"><h3><span class="no">1</span>막혔던 순간</h3><p>'+esc(lv.scene)+'</p></section>';
     h+='<section class="step"><h3><span class="no">2</span>그림</h3><div class="art">'+ART.render(lv.art)+'</div><p class="capt">'+esc(lv.caption)+'</p><div id="sl"></div></section>';
     h+='<section class="step"><h3><span class="no">3</span>직접 해 보기</h3><div id="pl"></div></section>';
@@ -162,28 +176,29 @@
     view.innerHTML='<section>'+h+'</section>';
     var sl=view.querySelector('#sl'),pl=view.querySelector('#pl');
     function audioFor(en){var a=au.filter(function(x){return x.en===en&&x.level===L})[0];return a?a.path:''}
-    (lv.sentences||[]).forEach(function(s){
-      var mini=s.link?ART.render({type:'link',words:s.link.words,links:s.link.links},true):s.beat?ART.render({type:'beat',words:s.beat},true):'';
-      sl.appendChild(sentCard(s.en,s.ko,t.id,mini,audioFor(s.en)));
-    });
-    if(lv.games)pl.appendChild(games(lv.games));
+    function miniOf(s){return s.link?ART.render({type:'link',words:s.link.words,links:s.link.links},true):s.beat?ART.render({type:'beat',words:s.beat},true):''}
+    (lv.sentences||[]).forEach(function(s){sl.appendChild(sentCard(s.en,s.ko,t.id,miniOf(s),audioFor(s.en)))});
+    function go(x){history.replaceState(null,'','#t/'+encodeURIComponent(id)+'/'+x);topicView(id,x);window.scrollTo(0,0)}
+    var nb=document.createElement('div');nb.className='nextbox';nb.hidden=!isDone(t.id,L);
+    nb.innerHTML=(i<lvls.length-1?'<p class="ok">통했어요! 이 단계를 마쳤어요.</p><button class="btn main" id="nx">다음 단계로 올라가 볼까요?</button>':'<p class="ok">통했어요! 이 주제의 마지막 단계까지 왔어요.</p><a class="btn main" href="#course">6단계 지도 보기</a>');
     if(lv.sets){
-      pl.insertAdjacentHTML('beforeend','<p class="gq">따라 말해 보세요. 한 문장씩, 이어서 두 문장이에요.</p>');
+      var ttl=L==='C1'?'내 이야기 · 이렇게 이어 말해요':L==='C'?'한 상황, 세 문장':'따라 말해 보세요';
       lv.sets.forEach(function(st,k){
-        var b=document.createElement('div');b.className='set';b.innerHTML='<p class="lbl">따라 말해 보세요 · '+(k+1)+'</p>';
-        st.en.forEach(function(e,j){b.appendChild(sentCard(e,j===0?st.ko:'',t.id,'',audioFor(e)))});
-        var ko=document.createElement('p');ko.className='ko';ko.textContent=st.ko;b.appendChild(ko);
+        var b=document.createElement('div');b.className='set';b.innerHTML='<p class="lbl">'+ttl+(lv.sets.length>1?' · '+(k+1):'')+'</p>';
+        st.forEach(function(s){b.appendChild(sentCard(s.en,s.ko,t.id,miniOf(s),audioFor(s.en)))});
         var bt=document.createElement('button');bt.className='btn say';bt.textContent='소리 내어 말했어요';
         var fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');
         bt.onclick=function(){bt.disabled=true;bt.textContent='해냈어요!';fb.textContent='해냈어요! 정말 잘하셨어요.';fb.className='fb ok'};
         b.appendChild(bt);b.appendChild(fb);pl.appendChild(b);
       });
-      if(lv.school)pl.insertAdjacentHTML('beforeend','<details class="school"><summary>학교에서는 “'+esc(lv.school.term)+'”라고 해요</summary><p>'+esc(lv.school.text)+'</p></details>');
+      if(lv.prompt)pl.insertAdjacentHTML('beforeend','<p class="prompt"><b>내 이야기로 해 보기</b> '+esc(lv.prompt)+'</p>');
     }
-    function go(x){history.replaceState(null,'','#t/'+encodeURIComponent(id)+'/'+x);topicView(id,x);window.scrollTo(0,0)}
+    if(lv.school)pl.insertAdjacentHTML('beforeend','<details class="school"><summary>학교에서는 “'+esc(lv.school.term)+'”라고 해요</summary><p>'+esc(lv.school.text)+'</p></details>');
+    if(lv.games&&lv.games.length)pl.appendChild(games(lv.games,function(){markDone(t.id,L);nb.hidden=false;var tab=view.querySelector('.lv [data-l="'+L+'"]');if(tab&&tab.textContent.indexOf('✓')<0)tab.textContent+=' ✓';toast('통했어요! 이 단계를 마쳤어요.')}));
+    pl.appendChild(nb);
     view.querySelectorAll('.lv button').forEach(function(b){b.onclick=function(){go(b.dataset.l)}});
-    var up=view.querySelector('#up'),dn=view.querySelector('#down');
-    if(up)up.onclick=function(){go(lvls[i+1])};if(dn)dn.onclick=function(){go(lvls[i-1])};
+    var up=view.querySelector('#up'),dn=view.querySelector('#down'),nx=view.querySelector('#nx');
+    if(up)up.onclick=function(){go(lvls[i+1])};if(dn)dn.onclick=function(){go(lvls[i-1])};if(nx)nx.onclick=function(){go(lvls[i+1])};
   }
 
   /* ---------- 7일 챌린지 · 문장첩 ---------- */
@@ -269,26 +284,35 @@
     };
   }
 
-  /* ---------- 레벨테스트 ---------- */
+  /* ---------- 레벨테스트: 6단계 × 2문제, 쉬운 단계부터. 한 단계의 2문제를 모두 틀리면 거기서 멈춰요 ---------- */
   function test(){
-    var Q=ET.test,ans=[],i=0;
-    view.innerHTML='<section><h2>나는 어디서 막혔나?</h2><p class="lead">12문항, 3분이면 돼요. 글로만 풀어요. 모르면 “잘 모르겠어요”를 눌러도 괜찮아요. 맞고 틀리는 건 보여 드리지 않아요.</p><div id="tq"></div></section>';
+    var Q=ET.test,by={},li=0,qi=0,right=0,passed=0,missed=[],asked=0;
+    LEVELS.forEach(function(k){by[k]=Q.filter(function(q){return q.lv===k})});
+    view.innerHTML='<section><h2>나는 어디서 막혔나?</h2><p class="lead">12문항, 3분이면 돼요. 글로만 풀어요. 쉬운 것부터 나와요. 모르면 “잘 모르겠어요”를 눌러도 괜찮아요. 맞고 틀리는 건 보여 드리지 않아요.</p><div id="tq"></div></section>';
     var box=view.querySelector('#tq');
     function ask(){
-      if(i>=Q.length)return result();
-      var q=Q[i];
-      box.innerHTML='<p class="prog">'+(i+1)+' / '+Q.length+'</p><div class="game"><p class="gq">'+esc(q.q)+'</p><div class="opts">'+q.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'<button class="opt skip" data-k="-1">잘 모르겠어요</button></div></div>';
-      box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ans.push(+b.dataset.k);i++;ask()}});
+      while(li<6&&!(by[LEVELS[li]]||[]).length)li++;
+      if(li>=6)return result();
+      var q=by[LEVELS[li]][qi];asked++;
+      box.innerHTML='<p class="prog">'+asked+' / '+Q.length+'</p><div class="game"><p class="gq">'+esc(q.q)+'</p><div class="opts">'+q.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'<button class="opt skip" data-k="-1">잘 모르겠어요</button></div></div>';
+      box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(q,+b.dataset.k)}});
+    }
+    function answer(q,k){
+      if(k===q.a)right++;else missed.push(q.tag);
+      qi++;
+      if(qi>=by[LEVELS[li]].length){
+        if(right===0)return result();
+        passed=li+1;li++;qi=0;right=0;
+      }
+      ask();
     }
     function result(){
-      var sc={},order=[];
-      Q.forEach(function(q,k){if(!(q.tag in sc)){sc[q.tag]=0;order.push(q.tag)}if(ans[k]===q.a)sc[q.tag]++});
-      var total=Q.filter(function(q,k){return ans[k]===q.a}).length;
-      var weak=order.slice().sort(function(a,b){return sc[a]-sc[b]||order.indexOf(a)-order.indexOf(b)}).slice(0,2);
-      var L=total<=6?'A':total<=10?'B':'C',T=TOPICS().filter(function(t){return t.levels[L]}).length?L:'A';
-      var h='<div class="res"><h3>어느 층에서 시작하면 편할까요?</h3><p class="big">'+T+'층 · '+LV[T]+'에서 시작하면 편할 것 같아요.</p><p class="mute">참고용 안내예요. 컨디션에 따라 달라질 수 있어요. 어느 층이든 언제든 오르내릴 수 있어요.</p><h3>막혔을 수 있는 곳</h3><div class="row wrap">';
-      weak.forEach(function(w){var t=topic(w);if(!t)return;var lv=t.levels[T]?T:'A';h+='<a class="pc" href="#t/'+esc(t.id)+'/'+lv+'"><div class="pic" style="background:'+t.bg+'">'+ART.card(t.icon)+'</div><div class="cap"><b>'+esc(t.id)+'</b><span>'+esc(t.sub)+'</span></div></a>'});
-      h+='</div><div class="steps"><a class="btn main" href="#challenge">7일 첫 문장 챌린지 해 보기</a><button class="btn soft" id="again">다시 해 보기</button></div></div>';
+      var key=LEVELS[Math.max(passed-1,0)];set('et_test',key);
+      var tags=[];missed.forEach(function(g){if(tags.indexOf(g)<0)tags.push(g)});
+      [LEVELS[Math.min(passed,5)],key].forEach(function(k){(by[k]||[]).forEach(function(q){if(tags.indexOf(q.tag)<0)tags.push(q.tag)})});
+      var cards=tags.map(topic).filter(Boolean).slice(0,2);
+      var h='<div class="res"><div class="rtree">'+ART.tree(Math.max(passed,1))+'</div><p class="stagebig">나는 <b>'+esc(ET.lvParen(key))+'</b> 단계예요!</p><p class="mute">참고용 안내예요. 어느 단계든 언제든 오르내릴 수 있어요.</p><h3>막혔을 수 있는 곳</h3><div class="row wrap">'
+        +cards.map(function(t){return topicCard(t,nearest(t,key))}).join('')+'</div><div class="steps"><a class="btn main" href="#challenge">7일 첫 문장 챌린지 해 보기</a><button class="btn soft" id="again">다시 해 보기</button></div></div>';
       box.innerHTML=h;box.querySelector('#again').onclick=test;
     }
     ask();
@@ -306,11 +330,12 @@
   function route(){
     var raw=decodeURIComponent((location.hash||'#home').slice(1)),p=raw.split('/'),k=p[0],nav='';
     if(k==='t'){topicView(p[1],p[2]);nav='unstuck'}
-    else if(k==='course'){course();nav='course'}
+    else if(k==='course'){course(p[1]);nav='course'}
+    else if(k==='sound'){soundView();nav='sound'}
     else if(k==='unstuck'){unstuck();nav='unstuck'}
     else if(k==='madang'){nav='madang';({zodiac:zodiac,name:names,menu:menu})[p[1]]?({zodiac:zodiac,name:names,menu:menu})[p[1]]():madang()}
     else if(k==='test'){test();nav='test'}
-    else if(k==='class'&&hasClass()){cls();nav='class'}
+    else if(k==='class'&&hasClass())cls();
     else if(k==='review'&&hasReviews())reviews();
     else if(k==='teacher'&&hasTeacher())teacher();
     else if(k==='challenge'){challenge();nav='course'}

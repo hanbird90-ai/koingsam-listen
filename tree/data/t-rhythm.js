@@ -1,24 +1,47 @@
-ET.topics.push({
-  id:'영어 박자',slug:'rhythm',n:10,sub:'힘주는 곳 찾기',icon:'rhythm',bg:'#fdf1de',
+/* 영어 박자(발음 섹션). 단계: A 힘주는 단어와 가볍게 지나가는 단어 / A1 말이 길어져도 큰 점 사이 박자 유지 / B 어디서·언제를 붙인 문장의 박자 / B1 두 문장 이어 박자 / C 길 묻기 상황 세 문장 / C1 자연스러운 속도 이야기. 큰 점 위치는 대표 읽기로 단순화(확인 필요) */
+ET.addTopic({
+  id:'영어 박자',slug:'rhythm',n:22,section:'sound',mini:'beat',sub:'힘주는 곳 찾기',icon:'rhythm',bg:'#fdf1de',
   stuck:'단어를 또박또박 말했는데 상대가 알아듣지 못했어요.',
-  levels:{
-    A:{
-      scene:'아는 단어를 하나하나 또박또박 말했는데, 상대가 잘 알아듣지 못했어요. 박자가 달라서일 수 있어요.',
+  reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 모든 단어를 똑같은 힘으로 읽도록 배웠을 수 있어요. 힘주는 곳이 따로 있다는 건 배울 기회가 적었을 수 있어요.'},
+  lv:{
+    A:{sc:'아는 단어를 하나하나 또박또박 말했는데, 상대가 잘 알아듣지 못했어요. 박자가 달라서일 수 있어요.',
       art:{type:'beat',words:[['I',0],['want',1],['some',0],['coffee',1]]},
-      caption:'큰 점이 있는 단어를 조금 더 크고 길게 말해요. 작은 점은 가볍게 지나가요.',
-      sentences:[
-        {en:'I want some coffee.',ko:'커피를 좀 마시고 싶어요.',beat:[['I',0],['want',1],['some',0],['coffee',1]]},
-        {en:'Can you help me?',ko:'도와주실래요?',beat:[['Can',0],['you',0],['help',1],['me',0]]},
-        {en:'Where is the station?',ko:'역이 어디예요?',beat:[['Where',1],['is',0],['the',0],['station',1]]},
-        {en:'I like it a lot.',ko:'저는 그게 많이 좋아요.',beat:[['I',0],['like',1],['it',0],['a',0],['lot',1]]},
-        {en:'See you tomorrow.',ko:'내일 봬요.',beat:[['See',1],['you',0],['tomorrow',1]]}],
-      games:[
-        {t:'pick',q:'"I want some coffee."에서 큰 점이 어울리는 두 단어는?',opts:['want, coffee','I, some','some, coffee'],a:0},
-        {t:'pick',q:'"Can you help me?"에서 힘줄 단어는?',opts:['Can','help','me'],a:1},
-        {t:'order',ko:'내일 봬요.',words:['See','you','tomorrow']},
-        {t:'pick',q:'"I like it a lot."에서 큰 점이 어울리는 두 단어는?',opts:['like, lot','I, it','it, a'],a:0}],
-      aha:'영어는 힘주는 단어만 크게, 나머지는 가볍게. 이게 영어의 박자예요.',
-      reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 모든 단어를 똑같은 힘으로 읽도록 배웠을 수 있어요. 힘주는 곳이 따로 있다는 건 배울 기회가 적었을 수 있어요.'}
-    }
+      cp:'큰 점이 있는 단어를 조금 더 크고 길게 말해요. 작은 점은 가볍게 지나가요.',
+      s:[['I want some coffee.','커피를 좀 마시고 싶어요.','0101'],['Can you help me?','도와주실래요?','0010'],['Where is the station?','역이 어디예요?','1001'],['I like it a lot.','저는 그게 많이 좋아요.','01001'],['See you tomorrow.','내일 봬요.','101']],
+      g:[['p','"I want some coffee."에서 큰 점이 어울리는 두 단어는?',['want, coffee','I, some','some, coffee'],0],['p','"Can you help me?"에서 힘줄 단어는?',['Can','help','me'],1],['o',4],['p','"I like it a lot."에서 큰 점이 어울리는 두 단어는?',['like, lot','I, it','it, a'],0]],
+      a:'영어는 힘주는 단어만 크게, 나머지는 가볍게. 이게 영어의 박자예요.'},
+    A1:{sc:'말이 조금 길어지자, 단어마다 똑같이 힘을 주다가 숨이 차고 알아듣기도 어려워졌어요.',
+      art:{type:'beat',words:[['I',0],['want',1],['a',0],['cup',1],['of',0],['coffee',1]]},
+      cp:'말이 길어져도 큰 점 사이의 박자는 비슷해요. 작은 점은 빨리 지나가요.',
+      s:[['I want a cup of coffee.','커피 한 잔을 마시고 싶어요.','010101'],['Can you help me with this?','이것 좀 도와주실래요?','001001'],['Where is the nearest station?','가장 가까운 역이 어디예요?','10011'],['I will see you tomorrow morning.','내일 아침에 봬요.','001011'],['We went to the market yesterday.','우리는 어제 시장에 갔어요.','010011']],
+      g:[['p','"I want a cup of coffee."에서 큰 점이 어울리는 세 단어는?',['want, cup, coffee','I, a, of','a, of, coffee'],0],['o',1],['p','"a"와 "of" 같은 작은 단어는 어떻게 말할까요?',['가볍고 빠르게','크고 길게'],0],['o',4]],
+      a:'큰 점은 또렷하게, 작은 점은 빨리. 길어져도 박자는 비슷해요.'},
+    B:{sc:'"일요일 아침에 공원에 갔어요"처럼 어디서·언제를 붙이면, 어디에 힘을 줄지 몰라 모든 단어를 세게 말했어요.',
+      art:{type:'beat',words:[['We',0],['went',1],['to',0],['the',0],['park',1],['on',0],['Sunday',1],['morning',1]]},
+      cp:'어디서·언제를 붙여도 힘주는 단어만 큰 점이에요. 작은 단어는 가볍게 지나가요.',
+      s:[['I would like a cup of hot coffee.','뜨거운 커피 한 잔 주세요.','00101011'],['Can you tell me where the station is?','역이 어디인지 알려 주실래요?','00101010'],['We went to the park on Sunday morning.','우리는 일요일 아침에 공원에 갔어요.','01001011'],['I will call you after the meeting today.','오늘 회의 끝나고 전화할게요.','00101011'],['Please put the bag on the table.','가방을 탁자 위에 놓아 주세요.','0101001']],
+      g:[['o',2],['p','"Please put the bag on the table."에서 큰 점이 어울리는 세 단어는?',['put, bag, table','Please, the, on','the, on, the'],0],['o',0],['o',3]],
+      a:'덧붙인 말도 힘주는 단어만 큰 점. 박자는 그대로 이어져요.'},
+    B1:{sc:'첫 문장은 박자를 맞췄는데, 둘째 문장으로 넘어가자 다시 모든 단어를 똑같이 또박또박 말했어요.',
+      art:{type:'beat',words:[['I',0],['want',1],['some',0],['tea',1]]},
+      cp:'두 문장 모두 큰 점이 있어요. 문장이 바뀌어도 박자를 이어 가요.',
+      sets:[[['I want some tea.','저는 차를 좀 마시고 싶어요.','0101'],['Do you want some too?','당신도 좀 드실래요?','00101']],[['Where is the station?','역이 어디예요?','1001'],['It is near the park.','공원 근처예요.','0101']]],
+      g:[['o',0],['p','"Do you want some too?"에서 큰 점이 어울리는 단어는?',['want, too','Do, you','some, you'],0],['o',2]],
+      a:'문장이 바뀌어도 박자는 이어져요. 큰 점만 찾으면 돼요.'},
+    C:{sc:'길을 물으려는데 세 문장을 이어 말하다가 박자가 무너져서 상대가 되물었어요.',
+      art:{type:'beat',words:[['Excuse',1],['me',0],['where',1],['is',0],['the',0],['station',1]]},
+      cp:'세 문장을 이어 말해요. 큰 점은 또렷하게, 작은 점은 가볍게.',
+      sets:[[['Excuse me.','실례합니다.','10'],['Where is the station?','역이 어디예요?','1001'],['Thank you very much.','정말 고맙습니다.','1011']]],
+      pr:'길을 묻는 세 문장을 큰 점을 찾아 가며 말해 보세요.',
+      g:[['o',1],['p','"Excuse me."에서 힘줄 단어는?',['Excuse','me'],0],['o',2],['o',0]],
+      a:'세 문장도 큰 점만 찾으면 박자가 이어져요.'},
+    C1:{sc:'내 이야기를 빠르게 하려는데, 한 단어씩 또박또박 말하다 보니 속도가 안 나고 끊겼어요.',
+      art:{type:'beat',words:[['I',0],['bought',1],['some',0],['apples',1],['and',0],['a',0],['loaf',1],['of',0],['bread',1]]},
+      cp:'자연스러운 속도는 작은 단어를 빨리 지나가는 데서 나와요. 큰 점만 또렷하게 이어 말해요.',
+      sets:[[['I went to the market yesterday.','저는 어제 시장에 갔어요.','010011'],['I bought some apples and a loaf of bread.','저는 사과와 식빵 한 덩이를 샀어요.','010100101'],['Then I came home and made lunch.','그다음 집에 와서 점심을 만들었어요.','0011011'],['It was a nice day.','좋은 날이었어요.','00011']]],
+      pr:'내 이야기를 큰 점만 또렷하게, 작은 단어는 빨리 말해 보세요.',
+      school:['강세','힘주어 읽는 곳을 학교에서는 "강세"라고 해요. 단어마다, 문장마다 강세가 있어요.'],
+      g:[['o',3],['p','자연스러운 속도를 만드는 방법은?',['작은 단어를 빨리 지나가기','모든 단어를 똑같이 또박또박'],0],['o',0]],
+      a:'큰 점만 또렷하게, 작은 단어는 빨리. 그게 자연스러운 속도예요.'}
   }
 });

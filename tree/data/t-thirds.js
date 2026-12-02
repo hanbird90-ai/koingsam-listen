@@ -1,27 +1,42 @@
-ET.topics.push({
+/* 3인칭 s. 단계: A 한 사람이 하면 s / A1 s 동사에 한 가지 덧붙이기 / B 어디서·언제 덧붙이기 / B1 He·She로 두 문장 잇기 / C 가족 소개 세 문장 / C1 이웃 이야기 */
+ET.addTopic({
   id:'3인칭 s',slug:'thirds',n:6,sub:'he runs',icon:'thirds',bg:'#fdf1de',
   stuck:'"그는 매일 달려요"를 말하려는데 run인지 runs인지 몰라 말이 흐려져요.',
-  levels:{
-    A:{
-      scene:'"그녀는 차를 마셔요"라고 하려는데, drink인지 drinks인지 몰라서 끝을 흐리게 말했어요.',
-      art:{type:'cards',label:'나·너·여럿은 그대로, 한 사람은 s',items:[
-        {icon:'me',big:'I run',small:'나'},
-        {icon:'personMany',big:'They run',small:'여럿'},
-        {icon:'person1b',big:'He runs',small:'딱 한 사람',hl:1}]},
-      caption:'나·너·여럿이면 그대로, 딱 한 사람(또는 하나)이면 끝에 s를 붙여요.',
-      sentences:[
-        {en:'He runs every day.',ko:'그는 매일 달려요.'},
-        {en:'She drinks tea.',ko:'그녀는 차를 마셔요.'},
-        {en:'My dad cooks dinner.',ko:'아버지는 저녁을 만들어요.'},
-        {en:'Jina likes music.',ko:'지나는 음악을 좋아해요.'},
-        {en:'The bus stops here.',ko:'버스는 여기서 서요.'}],
-      games:[
-        {t:'pick',q:'그녀는 차를 마셔요. She ___ tea.',opts:['drink','drinks'],a:1},
-        {t:'pick',q:'저는 커피를 마셔요. I ___ coffee.',opts:['drink','drinks'],a:0},
-        {t:'order',ko:'지나는 음악을 좋아해요.',words:['Jina','likes','music']},
-        {t:'pick',q:'아버지는 저녁을 만들어요. My dad ___ dinner.',opts:['cook','cooks'],a:1}],
-      aha:'딱 한 사람(나·너는 빼고)이 한다면 끝에 s를 붙여요.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 잊어버려요. 한국어는 누가 해도 "마셔요"처럼 끝이 그대로여서, 영어의 s가 낯설 수 있어요.'}
-    }
+  art:{type:'cards',label:'나·너·여럿은 그대로, 한 사람은 s',items:[{icon:'me',big:'I run',small:'나'},{icon:'personMany',big:'They run',small:'여럿'},{icon:'person1b',big:'He runs',small:'딱 한 사람',hl:1}]},
+  reason:{kind:'한국어에 없어서',text:'많은 분이 잊어버려요. 한국어는 누가 해도 "마셔요"처럼 끝이 그대로여서, 영어의 s가 낯설 수 있어요.'},
+  lv:{
+    A:{sc:'"그녀는 차를 마셔요"라고 하려는데, drink인지 drinks인지 몰라서 끝을 흐리게 말했어요.',
+      cp:'나·너·여럿이면 그대로, 딱 한 사람(또는 하나)이면 끝에 s를 붙여요.',
+      s:[['He runs every day.','그는 매일 달려요.'],['She drinks tea.','그녀는 차를 마셔요.'],['My dad cooks dinner.','아버지는 저녁을 만들어요.'],['Jina likes music.','지나는 음악을 좋아해요.'],['The bus stops here.','버스는 여기서 서요.']],
+      g:[['p','그녀는 차를 마셔요. She ___ tea.',['drink','drinks'],1],['p','저는 커피를 마셔요. I ___ coffee.',['drink','drinks'],0],['o',3],['p','아버지는 저녁을 만들어요. My dad ___ dinner.',['cook','cooks'],1]],
+      a:'딱 한 사람(나·너는 빼고)이 한다면 끝에 s를 붙여요.'},
+    A1:{sc:'"아버지는 매일 밤 저녁을 만드세요"처럼 말이 길어지니 끝의 s를 또 잊었어요.',
+      cp:'말이 길어져도 "한 사람이 한다"는 같아요. 하는 말 끝에 s를 붙여요.',
+      s:[['My dad cooks dinner every night.','아버지는 매일 밤 저녁을 만드세요.'],['She drinks hot tea every morning.','그녀는 매일 아침 뜨거운 차를 마셔요.'],['The bus stops near my house.','버스는 우리 집 근처에서 서요.'],['Jina walks to school every day.','지나는 매일 학교에 걸어가요.'],['My brother plays soccer after school.','제 형은 방과 후에 축구를 해요.']],
+      g:[['o',0],['p','"She ___ hot tea every morning." 한 사람',['drink','drinks'],1],['o',3],['p','"They ___ soccer after school." 여럿',['play','plays'],0]],
+      a:'길어져도 한 사람이면 s. 하는 말 끝만 보면 돼요.'},
+    B:{sc:'"제 여동생은 친구와 학교에 걸어가요"처럼 어디서·언제까지 붙이니 s가 사라졌어요.',
+      cp:'한 사람이 하는 말 끝의 s를 지키고, 어디서·언제는 뒤에 붙여요.',
+      s:[['My sister walks to school with her friend.','제 여동생은 친구와 학교에 걸어가요.'],['Minsu reads a book in the library every day.','민수는 매일 도서관에서 책을 읽어요.'],['My mother cooks dinner at home every night.','어머니는 매일 밤 집에서 저녁을 만드세요.'],['The bus stops at the station every ten minutes.','버스는 10분마다 역에 서요.'],['Jina drinks coffee at the cafe every morning.','지나는 매일 아침 카페에서 커피를 마셔요.']],
+      g:[['o',0],['p','"Minsu ___ a book in the library every day."',['read','reads'],1],['o',4],['p','"We ___ coffee at the cafe every morning." 우리는',['drink','drinks'],0]],
+      a:'어디서·언제를 붙여도 한 사람의 s는 그대로예요.'},
+    B1:{sc:'첫 문장은 s를 붙였는데, "He"로 이어지는 둘째 문장에서 s를 또 잊었어요.',
+      cp:'첫 문장도, He·She로 이어지는 둘째 문장도 s를 붙여요.',
+      sets:[[['My dad cooks dinner.','아버지는 저녁을 만드세요.'],['He cooks it every night.','그는 매일 밤 만드세요.']],[['Jina likes music.','지나는 음악을 좋아해요.'],['She plays it every day.','그녀는 매일 연주해요.']]],
+      g:[['o',0],['p','"Jina likes music. She ___ it every day."',['play','plays'],1],['o',3]],
+      a:'이어지는 문장에서도 한 사람이면 s. 두 문장 모두 s가 있어요.'},
+    C:{sc:'가족을 소개하는 세 문장을 말하려는데, 문장마다 s를 빼먹어서 이야기가 어색했어요.',
+      cp:'한 사람(어머니)을 말하는 세 문장 모두 하는 말 끝에 s를 붙여요.',
+      sets:[[['My mom works at a school.','어머니는 학교에서 일하세요.'],['She helps young children.','그녀는 어린이들을 도와요.'],['She loves her job.','그녀는 자기 일을 사랑해요.']]],
+      pr:'가족 한 사람을 정해서 그 사람이 하는 일을 세 문장으로 말해 보세요.',
+      g:[['o',0],['o',1],['p','"She ___ her job." 사랑해요',['love','loves'],1],['o',2]],
+      a:'한 사람을 세 문장으로 이야기하면, s도 세 번 연습돼요.'},
+    C1:{sc:'이웃 이야기를 이어 말하려는데, 한 사람과 여럿이 번갈아 나올 때마다 s가 헷갈렸어요.',
+      cp:'한 사람이면 s, 여럿이면 그대로. 이야기 속에서 번갈아 말해 봐요.',
+      sets:[[['My neighbor lives next door.','이웃은 옆집에 살아요.'],['He walks his dog every morning.','그는 매일 아침 개를 산책시켜요.'],['His dog loves the park.','그의 개는 공원을 좋아해요.'],['They come home at eight.','그들은 8시에 집에 와요.']]],
+      pr:'내 이웃이나 친구의 하루를 한 사람 이야기로 이어서 말해 보세요.',
+      school:['3인칭 단수 현재','"he, she, it"처럼 나와 너가 아닌 한 사람(하나)을 학교에서는 "3인칭 단수"라고 해요. 이때 말 끝에 -s가 붙어요.'],
+      g:[['o',1],['p','"His dog ___ the park." 개 한 마리',['love','loves'],1],['p','"They ___ home at eight." 여럿',['come','comes'],0]],
+      a:'한 사람이나 하나는 s, 여럿은 그대로. 이야기 속에서도 같아요.'}
   }
 });

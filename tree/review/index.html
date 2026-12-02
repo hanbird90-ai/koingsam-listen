@@ -11,6 +11,7 @@ details.tp{border:2.5px solid var(--forest-d);border-radius:16px;margin:12px 0;b
 details.tp>summary{font-size:1.3rem;font-weight:800;color:var(--forest-d);padding:14px 16px;cursor:pointer;min-height:56px}
 .tp .in{padding:0 12px 14px;overflow-x:auto}
 table.rv{border-collapse:collapse;width:100%;font-size:1.1rem;margin:6px 0 14px;min-width:520px}
+.tp details.tp{border-width:2px}
 table.rv th,table.rv td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
 table.rv th{background:var(--wash);width:20%}
 .lvh{font-weight:800;font-size:1.15rem;margin:14px 0 4px;color:#8a5a1f}
@@ -26,30 +27,38 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function tb(rows,head){return '<table class="rv">'+(head?'<tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>':'')+rows.map(function(r){return '<tr>'+r.map(function(c,i){return (i===0&&!head?'<th>':'<td>')+c+(i===0&&!head?'</th>':'</td>')}).join('')+'</tr>'}).join('')+'</table>'}
 function sec(title,html){return '<details class="tp"><summary>'+esc(title)+'</summary><div class="in">'+html+'</div></details>'}
 ET.load(function(){
-  var h='',LV={A:'A 입 떼기',B:'B 문장 늘리기',C:'C 말하기'};
-  ET.topics.forEach(function(t){
-    var au=ET.audioList(t),b='';
-    ['A','B','C'].forEach(function(L){var l=t.levels[L];if(!l)return;
-      b+='<div class="lvh">'+LV[L]+'</div>';
-      var r=[['장면',esc(l.scene)],['그림 설명',esc(l.caption)]];
-      if(l.sentences)l.sentences.forEach(function(s,i){var a=au.filter(function(x){return x.en===s.en&&x.level===L})[0];r.push(['문장 '+(i+1)+(a?' (소리 '+a.path+')':''),'<b>'+esc(s.en)+'</b><br>'+esc(s.ko)])});
-      if(l.sets)l.sets.forEach(function(s,i){r.push(['말하기 세트 '+(i+1),'<b>'+esc(s.en.join(' / '))+'</b><br>'+esc(s.ko)])});
-      if(l.games)l.games.forEach(function(g,i){r.push(['놀이 '+(i+1)+(g.t==='order'?' (순서 맞추기)':' (고르기)'),g.t==='order'?esc(g.ko)+'<br>정답: <span class="ok">'+esc(g.words.join(' '))+'</span>':esc(g.q)+'<br>'+g.opts.map(function(o,k){return k===g.a?'<span class="ok">'+esc(o)+'</span>':esc(o)}).join(' · ')])});
-      if(l.school)r.push(['학교에서는 “'+esc(l.school.term)+'”',esc(l.school.text)]);
-      r.push(['아하, 한 줄',esc(l.aha)]);
-      if(l.reason)r.push(['이유 한 줄 ('+esc(l.reason.kind)+')',esc(l.reason.text)]);
-      b+=tb(r);
+  var h='';
+  function tbl(rows,head){return tb(rows,head)}
+  var secs=[['막힘 풀기 주제',function(t){return t.section!=='sound'}],['발음 주제',function(t){return t.section==='sound'}]];
+  secs.forEach(function(sc){
+    h+='<h2 style="font-size:1.3rem;margin:22px 0 4px">'+sc[0]+'</h2>';
+    ET.topics.filter(sc[1]).forEach(function(t){
+      var au=ET.audioList(t),b='';
+      ET.LEVELS.forEach(function(L){var l=t.levels[L];if(!l)return;
+        var r=[['장면',esc(l.scene)],['그림 설명',esc(l.caption)+(l.art&&l.art.type==='mouth'?'<br><i>(입모양 그림: '+l.art.items.map(function(i){return esc(i.kind)}).join(', ')+')</i>':'')]];
+        var n=0;
+        (l.sentences||[]).forEach(function(s,i){var a=au.filter(function(x){return x.en===s.en&&x.level===L})[0];r.push(['문장 '+(i+1)+(a?' (소리 '+a.path+')':''),'<b>'+esc(s.en)+'</b><br>'+esc(s.ko)])});
+        (l.sets||[]).forEach(function(st,i){r.push(['말하기 묶음 '+(i+1),st.map(function(s){var a=au.filter(function(x){return x.en===s.en&&x.level===L})[0];return '<b>'+esc(s.en)+'</b> — '+esc(s.ko)+(a?' <small>('+a.path+')</small>':'')}).join('<br>')])});
+        if(l.prompt)r.push(['내 이야기로 해 보기',esc(l.prompt)]);
+        (l.games||[]).forEach(function(g,i){r.push(['놀이 '+(i+1)+(g.t==='order'?' (순서 맞추기)':' (고르기)'),g.t==='order'?esc(g.ko)+'<br>정답: <span class="ok">'+esc(g.words.join(' '))+'</span>':esc(g.q)+'<br>'+g.opts.map(function(o,k){return k===g.a?'<span class="ok">'+esc(o)+'</span>':esc(o)}).join(' · ')])});
+        if(l.school)r.push(['학교에서는 “'+esc(l.school.term)+'”',esc(l.school.text)]);
+        r.push(['아하, 한 줄',esc(l.aha)]);
+        if(l.reason)r.push(['이유 한 줄 ('+esc(l.reason.kind)+')',esc(l.reason.text)]);
+        b+='<details class="tp" style="margin:8px 0"><summary style="font-size:1.15rem">'+esc(ET.lvLabel(L))+' <small style="font-weight:500;color:#5d6f66">'+esc(ET.LV[L].note)+'</small></summary><div class="in">'+tb(r)+'</div></details>';
+      });
+      h+='<details class="tp"><summary>'+esc(t.id)+' <small style="font-weight:500">('+Object.keys(t.levels).map(function(k){return k}).join('·')+')</small></summary><div class="in">'+tb([['막힘 문구',esc(t.stuck)]])+b+'</div></details>';
     });
-    h+=sec('주제 · '+t.id+' ('+Object.keys(t.levels).join('·')+')',tb([['막힘 풀기 문구',esc(t.stuck)]])+b);
   });
+  var P=ET.topics.filter(function(t){return t.section==='sound'});
+  h+=sec('발음 카드 줄 ('+P.length+'개: 입모양 그림 카드)',tb(P.map(function(t){return [esc(t.id),esc(t.sub),esc(t.stuck),esc(Object.keys(t.levels).join('·'))]}),['이름','카드 문구','막힘 문구','단계']));
   var Z=ET.madang.zodiac,zr=Z.animals.map(function(a){return [a.name+'띠','<b>앞 문장</b><br>'+a.before.map(function(x,i){return (i+1)+'. '+esc(x)}).join('<br>')+'<br><b>뒤 문장</b><br>'+a.after.map(function(x,i){return (i+1)+'. '+esc(x)}).join('<br>')]});
   h+=sec('오늘의 마당 · 띠 운세 (12띠 × 14문장)',tb([['안내',esc(Z.note)],['설날 안내',esc(Z.newYear)]])+tb(zr));
   h+=sec('오늘의 마당 · 영어 이름 '+ET.madang.names.length+'개','<p style="font-size:1.2rem;line-height:2">'+ET.madang.names.map(esc).join(' · ')+'</p>');
   h+=sec('오늘의 마당 · 메뉴 룰렛 '+ET.madang.menu.length+'개',tb(ET.madang.menu.map(function(m,i){return [i+1,"I'd like "+esc(m.en)+'.',esc(m.ko)]}),['번호','영어 문장','메뉴']));
   h+=sec('7일 첫 문장 챌린지',tb(ET.challenge.map(function(c){return [c.day+'일째','<b>'+esc(c.en)+'</b>',esc(c.ko),esc(c.tip)]}),['일','문장','뜻','한 줄 안내']));
-  h+=sec('레벨테스트 12문항 (정답 표시)',tb(ET.test.map(function(q,i){return [i+1,esc(q.tag),esc(q.q),q.opts.map(function(o,k){return k===q.a?'<span class="ok">'+esc(o)+'</span>':esc(o)}).join(' · ')]}),['번호','묶음','문제','보기(정답 색칠)']));
+  h+=sec('레벨테스트 12문항 (6단계 × 2문제, 정답 색칠)',tb(ET.test.map(function(q,i){return [i+1,esc(ET.lvLabel(q.lv)),esc(q.tag),esc(q.q),q.opts.map(function(o,k){return k===q.a?'<span class="ok">'+esc(o)+'</span>':esc(o)}).join(' · ')]}),['번호','단계','주제','문제','보기(정답 색칠)'])+'<p>판정: 단계 순서대로 풀고, 한 단계의 2문제를 모두 틀리면 멈춰요. 결과는 “2문제 중 1개 이상 맞힌 가장 높은 연속 단계”(처음부터 모두 틀리면 새싹)예요.</p>');
   document.getElementById('out').innerHTML=h;
-  document.getElementById('open').onclick=function(){document.querySelectorAll('details.tp').forEach(function(d){d.open=true})};
-  document.getElementById('close').onclick=function(){document.querySelectorAll('details.tp').forEach(function(d){d.open=false})};
+  document.getElementById('open').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  document.getElementById('close').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=false})};
 });
 </script></body></html>

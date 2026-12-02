@@ -1,28 +1,42 @@
-ET.topics.push({
+/* be동사. 단계: A 나는 am·너는 are·한 사람은 is / A1 꾸미는 말 한 가지 덧붙이기 / B 어디서·언제 덧붙이기 / B1 두 문장 잇기 / C 자기소개 세 문장 / C1 내 소개 이야기 */
+ET.addTopic({
   id:'be동사',slug:'be',n:5,sub:'I am, You are',icon:'be',bg:'#e3efe7',
   stuck:'"저는 피곤해요"를 말하려는데 am, is, are 중 무엇을 써야 할지 몰라요.',
-  levels:{
-    A:{
-      scene:'"저는 피곤해요"라고 말하고 싶은데, am인지 is인지 are인지 몰라서 입이 멈췄어요.',
-      art:{type:'cards',label:'사람에 따라 짝이 정해진 말',items:[
-        {icon:'me',big:'I am',small:'나'},
-        {icon:'person1',big:'You are',small:'너'},
-        {icon:'person1b',big:'She is',small:'한 사람',hl:1},
-        {icon:'personMany',big:'We are',small:'여럿'}]},
-      caption:'나는 am, 너는 are, 한 사람은 is, 여럿은 are. 짝이 정해져 있어요.',
-      sentences:[
-        {en:'I am tired.',ko:'저는 피곤해요.'},
-        {en:'You are kind.',ko:'당신은 친절해요.'},
-        {en:'She is my sister.',ko:'그녀는 제 여동생이에요.'},
-        {en:'We are at home.',ko:'우리는 집에 있어요.'},
-        {en:'They are happy.',ko:'그들은 기뻐해요.'}],
-      games:[
-        {t:'pick',q:'저는 피곤해요. I ___ tired.',opts:['am','is','are'],a:0},
-        {t:'pick',q:'당신은 친절해요. You ___ kind.',opts:['am','is','are'],a:2},
-        {t:'order',ko:'그녀는 제 여동생이에요.',words:['She','is','my','sister']},
-        {t:'pick',q:'우리는 집에 있어요. We ___ at home.',opts:['am','is','are'],a:2}],
-      aha:'나는 am, 너는 are, 한 사람은 is, 여럿은 are.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 헷갈려해요. 한국어의 "~예요"는 누가 말해도 모양이 같아서, 사람마다 바뀌는 게 낯설 수 있어요.'}
-    }
+  art:{type:'cards',label:'사람에 따라 짝이 정해진 말',items:[{icon:'me',big:'I am',small:'나'},{icon:'person1',big:'You are',small:'너'},{icon:'person1b',big:'She is',small:'한 사람',hl:1},{icon:'personMany',big:'We are',small:'여럿'}]},
+  reason:{kind:'한국어에 없어서',text:'많은 분이 헷갈려해요. 한국어의 "~예요"는 누가 말해도 모양이 같아서, 사람마다 바뀌는 게 낯설 수 있어요.'},
+  lv:{
+    A:{sc:'"저는 피곤해요"라고 말하고 싶은데, am인지 is인지 are인지 몰라서 입이 멈췄어요.',
+      cp:'나는 am, 너는 are, 한 사람은 is, 여럿은 are. 짝이 정해져 있어요.',
+      s:[['I am tired.','저는 피곤해요.'],['You are kind.','당신은 친절해요.'],['She is my sister.','그녀는 제 여동생이에요.'],['We are at home.','우리는 집에 있어요.'],['They are happy.','그들은 기뻐해요.']],
+      g:[['p','저는 피곤해요. I ___ tired.',['am','is','are'],0],['p','당신은 친절해요. You ___ kind.',['am','is','are'],2],['o',2],['p','우리는 집에 있어요. We ___ at home.',['am','is','are'],2]],
+      a:'나는 am, 너는 are, 한 사람은 is, 여럿은 are.'},
+    A1:{sc:'"저는 오늘 많이 피곤해요"처럼 말이 하나 더 붙어도 am·is·are 짝이 맞는지 불안했어요.',
+      cp:'꾸미는 말이 붙어도 짝은 그대로예요. 짝 뒤에 한 가지만 덧붙여요.',
+      s:[['I am very tired today.','저는 오늘 아주 피곤해요.'],['You are always so kind.','당신은 늘 정말 친절해요.'],['She is my best friend.','그녀는 제 가장 친한 친구예요.'],['We are at home now.','우리는 지금 집에 있어요.'],['They are happy to see you.','그들은 당신을 봐서 기뻐해요.']],
+      g:[['o',0],['p','그녀는 제 가장 친한 친구예요. She ___ my best friend.',['am','is','are'],1],['o',3],['p','그들은 기뻐해요. They ___ happy to see you.',['am','is','are'],2]],
+      a:'짝이 정해져 있으니 뒤에 무엇이 붙어도 걱정 없어요.'},
+    B:{sc:'"어머니는 지금 부엌에 계세요"처럼 어디서·언제를 말할 때 be동사를 빼먹고 말했어요.',
+      cp:'be동사 짝 뒤에 어디서·언제를 붙여요. 짝은 그대로 지켜요.',
+      s:[['My mother is in the kitchen right now.','어머니는 지금 부엌에 계세요.'],['We are at the park on Sunday.','우리는 일요일에 공원에 있어요.'],['The children are at school every day.','아이들은 매일 학교에 있어요.'],['I am at home in the evening.','저는 저녁에 집에 있어요.'],['Jina and I are at the cafe now.','지나와 저는 지금 카페에 있어요.']],
+      g:[['o',0],['p','지나와 저는 지금 카페에 있어요. Jina and I ___ at the cafe now.',['am','is','are'],2],['o',3],['p','어머니는 지금 부엌에 계세요. My mother ___ in the kitchen right now.',['am','is','are'],1]],
+      a:'어디서·언제를 붙여도 be동사 짝은 그대로예요.'},
+    B1:{sc:'첫 문장은 말했는데, 둘째 문장에서 다시 be동사를 넣어야 할지 몰라 멈췄어요.',
+      cp:'두 문장 모두 짝을 지켜요. 첫 문장은 누구인지, 둘째 문장은 어떤지 말해요.',
+      sets:[[['My sister is a teacher.','제 여동생은 선생님이에요.'],['She is very kind.','그녀는 아주 친절해요.']],[['We are at the cafe.','우리는 카페에 있어요.'],['We are very happy.','우리는 아주 행복해요.']]],
+      g:[['o',0],['p','"My sister is a teacher. ___ is very kind." 그녀',['He','She','They'],1],['o',3]],
+      a:'누구인지, 그다음 어떤지. 두 문장이 짝으로 이어져요.'},
+    C:{sc:'처음 만난 자리에서 자기소개를 세 문장으로 하려는데, 문장마다 am이 빠졌어요.',
+      cp:'자기소개 세 문장 모두 "I am"으로 시작해요. 이름, 출신, 기분을 말해요.',
+      sets:[[['Hello, I am Jina.','안녕하세요, 저는 지나예요.'],['I am from Korea.','저는 한국에서 왔어요.'],['I am happy to meet you.','만나서 반가워요.']]],
+      pr:'내 이름, 내가 사는 곳, 지금 기분을 I am 으로 말해 보세요.',
+      g:[['o',0],['o',1],['p','"I ___ happy to meet you." 만나서 반가워요',['am','is','are'],0],['o',2]],
+      a:'I am 으로 세 번 시작하면 자기소개가 끝나요.'},
+    C1:{sc:'소개를 이야기처럼 이어 말하려는데, 사람이 바뀔 때마다 am·is·are가 헷갈렸어요.',
+      cp:'나, 한 사람, 여럿이 차례로 나와도 짝만 맞추면 이야기가 이어져요.',
+      sets:[[['My name is Jina.','제 이름은 지나예요.'],['I am a teacher.','저는 선생님이에요.'],['My students are very kind.','제 학생들은 아주 친절해요.'],['We are happy at school.','우리는 학교에서 행복해요.']]],
+      pr:'나와 가족, 친구를 소개하는 이야기를 am·is·are로 이어서 말해 보세요.',
+      school:['be동사','am, is, are를 학교에서는 "be동사"라고 해요. 사람에 따라 짝이 정해져 있어요. 이름은 몰라도 짝만 기억하면 돼요.'],
+      g:[['o',0],['p','"My students ___ very kind." 여럿',['am','is','are'],2],['o',3]],
+      a:'나는 am, 한 사람은 is, 여럿은 are. 이야기 속에서도 같아요.'}
   }
 });

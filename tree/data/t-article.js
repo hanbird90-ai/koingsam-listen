@@ -1,24 +1,42 @@
-ET.topics.push({
+/* 관사. 단계: A a와 the 하나씩 / A1 꾸미는 말이 들어가도 a·the는 맨 앞 / B 어디서·언제를 붙인 문장 / B1 처음엔 a, 이미 말한 건 the로 두 문장 잇기 / C 식당 상황 세 문장 / C1 내가 본 가게 이야기 */
+ET.addTopic({
   id:'관사',slug:'article',n:4,sub:'a와 the',icon:'article',bg:'#fdf1de',
   stuck:'"펜 하나 필요해요"와 "그 문 열어 주세요"를 말할 때 a를 쓸지 the를 쓸지 몰라요.',
-  levels:{
-    A:{
-      scene:'"펜이 필요해요"라고 말하려는데 a를 붙일지 the를 붙일지 몰라서, 그냥 빼고 말해 버렸어요.',
-      art:{type:'article'},
-      caption:'여럿 중 아무거나면 a, 서로 아는 그것이면 the예요. 손가락으로 가리키는 그림을 떠올려요.',
-      sentences:[
-        {en:'I need a pen.',ko:'저는 펜이 하나 필요해요.'},
-        {en:'I see a bird.',ko:'새 한 마리가 보여요.'},
-        {en:'Open the door, please.',ko:'그 문 좀 열어 주세요.'},
-        {en:'Give me the salt.',ko:'그 소금 좀 건네주세요.'},
-        {en:'I have a question.',ko:'질문이 하나 있어요.'}],
-      games:[
-        {t:'pick',q:'아무 펜이나 하나면 돼요. I need ___ pen.',opts:['a','the'],a:0},
-        {t:'pick',q:'방에 문이 하나 있고, 우리 둘 다 알아요. Open ___ door, please.',opts:['a','the'],a:1},
-        {t:'order',ko:'질문이 하나 있어요.',words:['I','have','a','question']},
-        {t:'pick',q:'식탁 위, 서로 아는 그 소금이에요. Give me ___ salt.',opts:['a','the'],a:1}],
-      aha:'여럿 중 아무거나면 a, 서로 아는 그것이면 the.',
-      reason:{kind:'한국어에 없어서',text:'많은 분이 어려워해요. 한국어에는 a와 the처럼 단어 앞에 붙이는 작은 말이 없어서 그럴 수 있어요.'}
-    }
+  art:{type:'article'},
+  reason:{kind:'한국어에 없어서',text:'많은 분이 어려워해요. 한국어에는 a와 the처럼 단어 앞에 붙이는 작은 말이 없어서 그럴 수 있어요.'},
+  lv:{
+    A:{sc:'"펜이 필요해요"라고 말하려는데 a를 붙일지 the를 붙일지 몰라서, 그냥 빼고 말해 버렸어요.',
+      cp:'여럿 중 아무거나면 a, 서로 아는 그것이면 the예요. 손가락으로 가리키는 그림을 떠올려요.',
+      s:[['I need a pen.','저는 펜이 하나 필요해요.'],['I see a bird.','새 한 마리가 보여요.'],['Open the door, please.','그 문 좀 열어 주세요.'],['Give me the salt.','그 소금 좀 주세요.'],['I have a question.','질문이 하나 있어요.']],
+      g:[['p','아무 펜이나 하나면 돼요. I need ___ pen.',['a','the'],0],['p','방에 문이 하나 있고, 우리 둘 다 알아요. Open ___ door, please.',['a','the'],1],['o',4],['p','식탁 위, 서로 아는 그 소금이에요. Give me ___ salt.',['a','the'],1]],
+      a:'여럿 중 아무거나면 a, 서로 아는 그것이면 the.'},
+    A1:{sc:'"새 펜이 필요해요"처럼 꾸미는 말이 끼어들자, a를 어디에 둘지 또 헷갈렸어요.',
+      cp:'꾸미는 말이 들어가도 a와 the는 맨 앞이에요. a + new + pen 순서로요.',
+      s:[['I need a new pen today.','저는 오늘 새 펜이 필요해요.'],['Open the window next to you.','당신 옆에 있는 그 창문을 열어 주세요.'],['Give me the red cup.','그 빨간 컵을 주세요.'],['We have a nice car.','우리는 좋은 차가 한 대 있어요.'],['I see the dog by the door.','문 옆에 그 개가 보여요.']],
+      g:[['o',2],['p','"좋은 차 한 대"는? We have ___ car.',['a nice','nice a','the a nice'],0],['p','서로 아는 그 빨간 컵이에요. Give me ___ red cup.',['a','the'],1],['o',4]],
+      a:'꾸미는 말이 있어도 a·the는 맨 앞. 그다음에 꾸미는 말, 마지막에 이름!'},
+    B:{sc:'"어제 시장에서 모자를 샀어요"처럼 어디서·언제가 붙으니, a를 쓸지 the를 쓸지 또 헷갈렸어요.',
+      cp:'길어져도 처음 말하는 건 a, 서로 아는 건 the예요. 어디서·언제는 맨 뒤에 붙여요.',
+      s:[['I bought a hat at the market today.','저는 오늘 시장에서 모자를 샀어요.'],['Please close the window in the kitchen.','부엌에 있는 그 창문을 닫아 주세요.'],['We saw a bird on the roof yesterday.','우리는 어제 지붕 위에서 새를 봤어요.'],['Can you pass me the red cup?','그 빨간 컵 좀 건네줄래요?'],['I need a pen for the meeting today.','저는 오늘 회의에 쓸 펜이 필요해요.']],
+      g:[['p','"I bought ___ hat at the market today." 처음 말하는 모자',['a','the'],0],['o',1],['p','"Can you pass me ___ red cup?" 식탁에 하나뿐인 컵',['a','the'],1],['o',4]],
+      a:'처음 말하는 건 a, 서로 아는 건 the. 길어져도 같아요.'},
+    B1:{sc:'첫 문장에서 말한 것을 둘째 문장에서 다시 말할 때, a를 또 붙여야 할지 몰랐어요.',
+      cp:'처음 말할 땐 a, 둘째 문장에서 다시 말하면 서로 아는 것이 되어 the예요.',
+      sets:[[['I bought a hat.','저는 모자를 샀어요.'],['The hat was cheap.','그 모자는 쌌어요.']],[['We have a dog.','우리는 개가 한 마리 있어요.'],['The dog is very big.','그 개는 아주 커요.']]],
+      g:[['o',1],['p','"We have a dog. ___ dog is very big." 아까 말한 그 개',['A','The'],1],['o',2]],
+      a:'처음엔 a, 다시 말할 땐 the. 두 문장이 이렇게 이어져요.'},
+    C:{sc:'식당에서 자리를 부탁하고 메뉴를 청하는 세 문장을 말하려니, 문장마다 a·the에서 멈췄어요.',
+      cp:'처음 부탁하는 건 a, 서로 아는 것(창가 그 테이블, 메뉴)은 the예요.',
+      sets:[[['I need a table for two.','저는 두 명 자리가 필요해요.'],['Is the table by the window free?','창가 그 테이블은 비었나요?'],['Can we have the menu, please?','메뉴를 주실래요?']]],
+      pr:'식당(또는 카페)에서 내가 할 말을 세 문장으로 바꿔 말해 보세요.',
+      g:[['o',0],['p','"Is ___ table by the window free?" 창가의 그 테이블',['a','the'],1],['o',2],['o',1]],
+      a:'처음 부탁은 a, 서로 아는 것은 the. 세 문장도 같은 규칙이에요.'},
+    C1:{sc:'어제 본 가게 이야기를 하려는데, 처음엔 a였다가 다음엔 the로 바뀌는 게 이야기 속에서 헷갈렸어요.',
+      cp:'이야기를 시작할 땐 a, 이어갈 땐 the. 흐름 그대로 말하면 돼요.',
+      sets:[[['Yesterday I found a small shop.','어제 작은 가게를 찾았어요.'],['The shop sells hats and coats.','그 가게는 모자와 외투를 팔아요.'],['I bought a coat there.','저는 거기서 외투를 샀어요.'],['The coat is very warm.','그 외투는 아주 따뜻해요.']]],
+      pr:'내가 최근에 본 장소나 산 물건을 처음엔 a, 이어서 the로 말해 보세요.',
+      school:['관사','a와 the를 학교에서는 "관사"라고 해요. 처음 말하는 건 a, 이미 말했거나 서로 아는 건 the라고 생각하면 돼요. 예외는 많아서 하나씩 만나면 돼요.'],
+      g:[['o',0],['p','"I bought ___ coat there. ___ coat is warm." 처음→다시',['a … The','the … A','a … A'],0],['o',3]],
+      a:'이야기의 첫 장면은 a, 이어지는 장면은 the. 흐름이 규칙이에요.'}
   }
 });

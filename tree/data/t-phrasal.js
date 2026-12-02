@@ -1,28 +1,42 @@
-ET.topics.push({
+/* 구동사. 단계: A turn on·sit down 등 동사+작은 말 / A1 작은 말 하나 덧붙이기 / B 어디서·언제 덧붙이기 / B1 두 문장 잇기 / C 손님 맞는 상황 세 문장 / C1 아침 이야기 */
+ET.addTopic({
   id:'구동사',slug:'phrasal',n:9,sub:'turn on, sit down',icon:'phrasal',bg:'#e3efe7',
   stuck:'"불 좀 켜 주세요"를 말하려는데 turn 뒤에 무엇을 붙일지 몰라요.',
-  levels:{
-    A:{
-      scene:'"불 좀 켜 주세요"라고 하려는데 turn만 말하고 멈췄어요. 뒤에 무엇을 붙여야 할지 몰랐어요.',
-      art:{type:'cards',label:'뒤의 작은 말이 방향을 정해요',items:[
-        {icon:'bulbOn',big:'turn on',small:'켜요'},
-        {icon:'bulbOff',big:'turn off',small:'꺼요'},
-        {icon:'arrowDown',big:'sit down',small:'앉아요'},
-        {icon:'arrowUp',big:'stand up',small:'일어서요'}]},
-      caption:'첫 단어 뒤의 작은 말(on, off, up, down)이 방향을 알려 줘요. 한 팀으로 기억해요.',
-      sentences:[
-        {en:'Turn on the light.',ko:'불을 켜 주세요.'},
-        {en:'Sit down, please.',ko:'앉으세요.'},
-        {en:'Stand up, please.',ko:'일어나 주세요.'},
-        {en:'Come in, please.',ko:'들어오세요.'},
-        {en:'Put on your coat.',ko:'외투를 입으세요.'}],
-      games:[
-        {t:'pick',q:'불을 꺼요. Turn ___ the light.',opts:['on','off','up'],a:1},
-        {t:'pick',q:'앉으세요. Sit ___, please.',opts:['up','down','on'],a:1},
-        {t:'order',ko:'외투를 입으세요.',words:['Put','on','your','coat']},
-        {t:'pick',q:'일어나 주세요. Stand ___, please.',opts:['up','down','off'],a:0}],
-      aha:'뒤의 작은 말이 방향을 정해요. 둘이 한 팀이에요.',
-      reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 단어를 하나씩 배워서, 두 단어가 한 팀이라는 걸 따로 배운 적이 적을 수 있어요.'}
-    }
+  art:{type:'cards',label:'뒤의 작은 말이 방향을 정해요',items:[{icon:'bulbOn',big:'turn on',small:'켜요'},{icon:'bulbOff',big:'turn off',small:'꺼요'},{icon:'arrowDown',big:'sit down',small:'앉아요'},{icon:'arrowUp',big:'stand up',small:'일어서요'}]},
+  reason:{kind:'학교에서 배운 적이 없어서',text:'많은 분이 단어를 하나씩 배워서, 두 단어가 한 팀이라는 걸 따로 배운 적이 적을 수 있어요.'},
+  lv:{
+    A:{sc:'"불 좀 켜 주세요"라고 하려는데 turn만 말하고 멈췄어요. 뒤에 무엇을 붙여야 할지 몰랐어요.',
+      cp:'첫 단어 뒤의 작은 말(on, off, up, down)이 방향을 알려 줘요. 한 팀으로 기억해요.',
+      s:[['Turn on the light.','불을 켜 주세요.'],['Sit down, please.','앉으세요.'],['Stand up, please.','일어나 주세요.'],['Come in, please.','들어오세요.'],['Put on your coat.','외투를 입으세요.']],
+      g:[['p','불을 꺼요. Turn ___ the light.',['on','off','up'],1],['p','앉으세요. Sit ___, please.',['up','down','on'],1],['o',4],['p','일어나 주세요. Stand ___, please.',['up','down','off'],0]],
+      a:'뒤의 작은 말이 방향을 정해요. 둘이 한 팀이에요.'},
+    A1:{sc:'"앉아서 잠깐 쉬세요"처럼 두 가지를 이어 말하려니, 작은 말이 두 번 나와 헷갈렸어요.',
+      cp:'작은 말 한 가지를 덧붙여요. 앉으면 down, 일어서면 up, 켜면 on.',
+      s:[['Please turn on the light now.','지금 불을 켜 주세요.'],['Please sit down on the chair.','의자에 앉으세요.'],['Stand up and say hello.','일어서서 인사하세요.'],['Come in and sit down.','들어와서 앉으세요.'],['Put on your coat and hat.','외투와 모자를 쓰세요.']],
+      g:[['o',3],['p','"일어서서 인사하세요." Stand ___ and say hello.',['up','down','off'],0],['o',0],['p','"외투와 모자를 쓰세요." Put ___ your coat and hat.',['on','off','up'],0]],
+      a:'한 단어에 작은 말 하나. 한 팀을 두 번 말해도 괜찮아요.'},
+    B:{sc:'"집에 오면 외투를 벗고 불을 켜 주세요"처럼 어디서·언제를 붙이니 작은 말이 뒤섞였어요.',
+      cp:'덧붙이는 말이 늘어도 한 팀은 붙어 있어요. 어디서·언제는 맨 뒤에 붙여요.',
+      s:[['Please turn off the light before you leave.','나가기 전에 불을 꺼 주세요.'],['I woke up early and put on my coat.','저는 일찍 일어나서 외투를 입었어요.'],['Please sit down and take off your coat.','앉아서 외투를 벗으세요.'],['Can you turn on the light in the kitchen?','부엌 불 좀 켜 주실래요?'],['They stood up and walked out of the room.','그들은 일어나서 방을 나갔어요.']],
+      g:[['o',0],['p','"Please sit down and take ___ your coat." 벗으세요',['on','off','up'],1],['o',3],['o',1]],
+      a:'덧붙이는 말이 늘어도 한 팀은 떨어지지 않아요.'},
+    B1:{sc:'첫 문장은 말했는데, 둘째 문장에서 어떤 작은 말을 붙일지 몰라 말이 끊겼어요.',
+      cp:'상황 한 문장, 부탁 한 문장. 작은 말로 방향을 이어요.',
+      sets:[[['It is dark here.','여기가 어두워요.'],['Please turn on the light.','불을 켜 주세요.']],[['It is cold outside.','밖이 추워요.'],['Please put on your coat.','외투를 입으세요.']]],
+      g:[['o',1],['p','"It is dark here. Please turn ___ the light."',['on','off','down'],0],['o',3]],
+      a:'상황을 말하고 부탁으로 이어요. 작은 말이 부탁을 정확하게 해 줘요.'},
+    C:{sc:'집에 손님이 오셨는데, 들어오세요·앉으세요·불을 켜겠다는 말을 세 문장으로 이어 말하려니 막혔어요.',
+      cp:'손님 맞는 세 문장. 들어오고(in), 앉고(down), 켜요(on).',
+      sets:[[['Please come in and sit down.','들어와서 앉으세요.'],['Let me take your coat.','외투를 받아 드릴게요.'],['I will turn on the light.','제가 불을 켤게요.']]],
+      pr:'우리 집에 손님이 오셨다고 생각하고, 세 문장으로 맞이해 보세요.',
+      g:[['o',0],['o',1],['p','"I will turn ___ the light." 켤게요',['on','off','up'],0],['o',2]],
+      a:'in, down, on. 작은 말 셋으로 손님 맞이가 끝나요.'},
+    C1:{sc:'아침 이야기를 하려는데, 일어나고 입고 나가는 일이 이어지니 작은 말이 헷갈렸어요.',
+      cp:'움직임마다 작은 말이 달라져요. 순서대로 이어 말해 봐요.',
+      sets:[[['This morning I got up at six.','오늘 아침 저는 6시에 일어났어요.'],['I put on my coat and went out.','저는 외투를 입고 나갔어요.'],['I picked up some bread on the way.','가는 길에 빵을 샀어요.'],['Then I came back and sat down.','그다음 돌아와서 앉았어요.']]],
+      pr:'오늘 아침 내 움직임을 작은 말(up, on, out, down)로 이어서 말해 보세요.',
+      school:['구동사','"turn on"처럼 동사에 작은 말이 붙어서 뜻이 되는 표현을 학교에서는 "구동사(phrasal verb)"라고 해요. 덩어리로 익히면 편해요.'],
+      g:[['o',1],['p','"I ___ on my coat and went out." 입었어요',['put','took','got'],0],['o',3]],
+      a:'움직임마다 작은 말 하나. 이어 붙이면 하루 이야기가 돼요.'}
   }
 });

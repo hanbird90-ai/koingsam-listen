@@ -9,7 +9,8 @@
 - `review/index.html` : 선생님 검수 화면(메뉴에 연결 안 됨, noindex).
 
 ## 주제 데이터 형식 (`data/t-*.js`)
-`ET.topics.push({id, slug, n, sub, icon, bg, stuck, levels:{A:{scene,art,caption,sentences,games,aha,reason}, B:{...}, C:{scene,art,caption,sets,school,aha}}})`
+`ET.addTopic({id, slug, n, sub, icon, bg, stuck, section('sound'면 발음 메뉴), mini('link'|'beat'), reason, art, lv:{A:{sc,cp,art,s:[[영어,한국어]],g:[['o',문장번호] | ['p',질문,보기들,정답번호]],a}, A1:{..}, B:{..}, B1:{sets:[[[영어,한국어],[영어,한국어]]],..}, C:{..}, C1:{.., school:[용어,설명], pr}}})`
+- 6단계: A 새싹, A1 줄기, B 가지, B1 잎, C 꽃, C1 열매(`ET.LV`). 만들어진 단계만 탭에 보여요.
 - 층(A/B/C)이 없으면 그 탭·버튼은 자동으로 숨겨져요. 코스·막힘 풀기에는 데이터가 있는 주제만 나와요.
 - `games`: `{t:'order',ko,words:[...]}`(눌러서 순서 맞추기) 또는 `{t:'pick',q,opts:[...],a:정답번호}`(고르기).
 - `art.type`: `blocks` `prep` `article` `link` `beat` `cards`. 문장에 `link`/`beat` 를 넣으면 문장 카드 밑에 작은 그림이 붙어요.
@@ -17,9 +18,9 @@
 
 ## 소리 파일 규칙 (이번에는 만들지 않았어요)
 `tree/audio/<주제 slug>/<번호 2자리>.mp3` 예: `tree/audio/order/01.mp3`
-- 번호는 그 주제의 A층 문장 → B층 문장 → C층 문장(세트 순서대로) 차례예요. 검수 화면에 각 문장의 정확한 파일 경로가 적혀 있어요.
+- 번호는 그 주제의 A → A1 → B → B1 → C → C1 문장 차례예요. 검수 화면에 각 문장의 정확한 파일 경로가 적혀 있어요.
 - 파일이 있을 때만 “듣기” 버튼이 보여요(없으면 숨김).
-- slug: order, linking, prep, article, be, thirds, verbform, basicverbs, phrasal, rhythm
+- slug: order, prep, article, be, thirds, verbform, basicverbs, phrasal, linking, rhythm, fv, th, rl, vowel, final, cluster
 
 ## 기록
 문장첩·출석·챌린지는 localStorage(`et_*`)에만 저장하고, 모든 접근은 try/catch 예요.

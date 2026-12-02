@@ -202,3 +202,29 @@ blockquote.rv{margin:0 0 12px;border-left:3px solid var(--leaf);padding:4px 14px
 .grid,.grid.names{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
 .grid .gb{min-width:0;overflow-wrap:anywhere}
 .top{flex-wrap:wrap}.brand{white-space:nowrap;flex:1 1 auto}
+
+/* ===== 6단계 ===== */
+.tabs.six{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tabs.six button{min-height:48px;padding:4px 2px;font-size:.9rem;white-space:normal;overflow-wrap:anywhere}
+.lvnote b{color:var(--forest-d)}
+.mychip{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 0;padding:0 16px;border:2px solid var(--forest);border-radius:999px;text-decoration:none;color:var(--forest-d);background:var(--white);font-size:.9rem;font-weight:650}
+.mychip b{margin-left:4px;color:#b85f1a}
+.nextbox{margin:12px 0 0}.nextbox .ok{font-weight:800;color:#1f6b33;margin:0 0 8px}
+.prompt{background:var(--cream,#fdf1de);border:2px dashed var(--fruit);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.mytree{display:flex;gap:14px;align-items:center;border:2.5px solid var(--forest-d);border-radius:20px;overflow:hidden;background:var(--wash);margin:10px 0 14px}
+.mytree .tp{flex:0 0 42%}.mytree svg,.stg svg{display:block;width:100%;height:auto}
+.mytree .tt{padding:10px 12px 10px 0}.mytree .tt b{display:block;font-size:1.1rem;color:var(--forest-d)}.mytree .tt span{font-size:.9rem;color:var(--soft)}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.stg{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--white);border:2.5px solid var(--forest-d);border-radius:18px;overflow:hidden;min-height:44px}
+.stg .sp{background:var(--wash);border-bottom:2.5px solid var(--forest-d)}
+.stg b{padding:8px 10px 0;font-size:1rem;color:var(--forest-d)}
+.stg span{padding:0 10px;font-size:.78rem;color:var(--soft);line-height:1.35}
+.stg em{padding:2px 10px 10px;font-style:normal;font-size:.75rem;color:#8a5a1f;font-weight:700}
+.rtree{width:min(220px,70%);margin:0 auto 6px;border:3px solid var(--forest-d);border-radius:20px;overflow:hidden}.rtree svg{display:block;width:100%;height:auto}
+.stagebig{font-size:1.4rem;line-height:1.35;text-align:center;margin:8px 0 4px;color:var(--forest-d);font-weight:800}
+.stagebig b{color:#b85f1a}
+/* 영어 | 한국어 스위치 */
+.langsw{display:flex;border:2px solid var(--forest);border-radius:12px;overflow:hidden;background:var(--white);font-size:.85rem;font-weight:750;white-space:nowrap}
+.langsw span,.langsw a{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:0 10px;text-decoration:none;color:var(--forest-d)}
+.langsw .on{background:var(--forest);color:#fff}
+.sound-note{color:var(--soft);font-size:.85rem}
