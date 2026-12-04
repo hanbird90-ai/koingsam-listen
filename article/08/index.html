@@ -18,7 +18,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px;line-h
 const Q=[[["I went to prison.", "I went to the prison."], 0], [["I go to school.", "I go to the school."], 1], [["Go to bed.", "Go to the bed."], 0], [["She's at church.", "She's at the church."], 1], [["I'm going home.", "I'm going to the house."], 1], [["He's in prison.", "He's in the prison."], 0], [["They walked to school.", "They walked to the school."], 1], [["She's in bed.", "She's on the bed."], 1]],W=[["I go to school.", "저는 학교에 다녀요."], ["I went to the school.", "저는 그 학교에 다녀왔어요."], ["I go to bed at ten.", "저는 열 시에 자요."], ["Your keys are on the bed.", "열쇠는 침대 위에 있어요."], ["We go to church on Sundays.", "우리는 일요일에 교회에 가요."], ["The church is beautiful.", "그 교회는 아름다워요."], ["I'm going home.", "저 집에 가요."], ["He went to prison.", "그는 수감됐어요."], ["She visited the prison.", "그녀는 그 교도소를 방문했어요."]],A=[];let rec=null;
 const stop=()=>A.forEach(a=>a.pause());
 const play=a=>{stop();a.currentTime=0;a.play()};
-const snd=n=>{const a=new Audio(n+'.mp3?v=1');a.preload='none';A.push(a);return a};
+const snd=n=>{const a=new Audio(n+'.mp3?v=2');a.preload='none';A.push(a);return a};
 const el=(h,c)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
 Q.forEach(([c,k],i)=>{const d=el('<div class="t">'+(i+1)+'번</div><div class="row"><button>▶ 듣기</button></div>'+c.map((x,j)=>'<button class="ch">'+'ABC'[j]+'. '+x+'</button>').join(''),'card');d.id='q'+(i+1);
 const a=snd('q'+(i+1));d.querySelector('.row button').onclick=()=>play(a);
