@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구동사 20강 일 · 학교 ② 듣기·녹음</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;background:#FBF6EE;color:#1F2A44}
+header{background:#1F2A44;color:#fff;padding:18px 16px;text-align:center}h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:14px;color:#F5B7AB}
+h2{margin:22px 14px 6px;font-size:18px;color:#E8644E}.tip{margin:0 14px;font-size:15px;line-height:1.6}
+.card{margin:10px 12px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0001;scroll-margin-top:10px}
+.t{font-size:18px;font-weight:700;margin-bottom:10px}.t small{font-weight:400;color:#6B7280;margin-left:8px}
+.row{display:flex;gap:8px}button{flex:1;border:0;border-radius:12px;padding:14px 4px;font-size:16px;font-weight:600;color:#fff;background:#1F2A44}
+.rec{background:#E8644E}.rec.on{background:#c62828}.my{background:#5b7fb5}button:disabled{background:#ccc}
+.ch{display:block;width:100%;margin-top:8px;text-align:left;padding:13px 14px;background:#F3EFE7;color:#1F2A44;font-size:19px}
+.ch.ok{background:#2E7D4F;color:#fff}.ch.no{background:#F6C9C0}.en{display:block;margin-top:6px;color:#E8644E;visibility:hidden}.en.on{visibility:visible}
+footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px;line-height:1.6}</style></head><body>
+<header><h1>동사 속에 전치사가 숨어 있다 · 20강</h1><p>일 · 학교 ②: 자리와 시스템에 방향을 붙입니다</p></header>
+<h2>1. 듣고 고르기</h2><p class="tip">▶ 듣기를 누르고, 들린 것을 고르세요. 초록색이 정답입니다.</p><div id="q"></div>
+<h2>2. 우리말 보고 먼저 말하기</h2><p class="tip">영어로 먼저 말한 뒤 ▶ 듣기를 누르면 정답이 보입니다. 따라 녹음해 보세요. 마이크 허용 창이 뜨면 "허용"을 누르세요.</p><div id="w"></div>
+<footer>© 2026 Koingsam(코잉샘) 제작 · 수업용 배포 자료<br>다른 용도 사용, 무단 복제·재배포·판매 금지<br>녹음은 폰 안에서만 쓰이고 어디로도 보내지지 않습니다.</footer>
+<script>
+const Q=[[["Brush up your English.", "Brush off your English."], 0], [["Can I sit in?", "Can I sit out?"], 0], [["Do not drop out.", "Do not drop in."], 0], [["Please log in.", "Please log out."], 0], [["Print out this page.", "Print in this page."], 0], [["Cut down on sugar.", "Cut up on sugar."], 0], [["Stand in for me.", "Stand out for me."], 0], [["Speak up, please.", "Speak down, please."], 0]],W=[["Sam brushes up on his English.", "샘이 영어를 다시 갈고닦아요."], ["Hana sits in on a class.", "하나가 수업을 참관해요."], ["Hana drops out of the club.", "하나가 동아리에서 빠져요."], ["Sam logs in to the system.", "샘이 시스템에 접속해요."], ["Sam prints out the file.", "샘이 파일을 인쇄해요."], ["Hana cuts down on meetings.", "하나가 회의를 줄여요."], ["Sam stands in for Hana.", "샘이 하나를 대신해요."], ["Hana speaks up in class.", "하나가 수업에서 큰 소리로 말해요."], ["Show up on time.", "제시간에 나타나세요."], ["Let us start over.", "처음부터 다시 시작해요."], ["Cut down on sugar.", "설탕을 줄이세요."]],A=[];let rec=null;
+const stop=()=>A.forEach(a=>a.pause());
+const play=a=>{stop();a.currentTime=0;a.play()};
+const snd=n=>{const a=new Audio(n+'.mp3?v=1');a.preload='none';A.push(a);return a};
+const el=(h,c)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
+Q.forEach(([c,k],i)=>{const d=el('<div class="t">'+(i+1)+'번</div><div class="row"><button>▶ 듣기</button></div>'+c.map((x,j)=>'<button class="ch">'+'ABC'[j]+'. '+x+'</button>').join(''),'card');d.id='q'+(i+1);
+const a=snd('q'+(i+1));d.querySelector('.row button').onclick=()=>play(a);
+const b=d.querySelectorAll('.ch');b.forEach((x,j)=>x.onclick=()=>{b.forEach(y=>y.classList.remove('ok','no'));x.classList.add(j==k?'ok':'no')});
+document.getElementById('q').appendChild(d)});
+W.forEach(([w,m],i)=>{const d=el('<div class="t">'+m+'<span class="en">'+w+'</span></div><div class="row"><button class="ls">▶ 듣기</button><button class="rec">● 녹음</button><button class="my" disabled>▶ 내 소리</button></div>','card');
+const a=snd('w'+String(i+1).padStart(2,'0')),rb=d.querySelector('.rec'),my=d.querySelector('.my');let mine=null;
+d.querySelector('.ls').onclick=()=>{d.querySelector('.en').classList.add('on');play(a)};my.onclick=()=>mine&&play(mine);
+rb.onclick=async()=>{if(rec&&rec.state=='recording'){rec.stop();return}stop();let s;
+try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('마이크를 허용해 주세요.');return}
+const ch=[],r=new MediaRecorder(s);rec=r;r.ondataavailable=e=>ch.push(e.data);
+r.onstop=()=>{s.getTracks().forEach(t=>t.stop());mine=new Audio(URL.createObjectURL(new Blob(ch,{type:r.mimeType})));A.push(mine);my.disabled=false;rb.classList.remove('on');rb.textContent='● 다시 녹음'};
+r.start();rb.classList.add('on');rb.textContent='■ 멈추기';setTimeout(()=>{if(r.state=='recording')r.stop()},60000)};
+document.getElementById('w').appendChild(d)});
+if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}
+</script></body></html>
