@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코잉샘 한국어 4강 · 카페에서 듣기</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;background:#FBF6EE;color:#1F2A44}
+header{background:#1F2A44;color:#fff;padding:18px 16px;text-align:center}h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:14px;color:#F5B7AB}
+h2{margin:22px 14px 6px;font-size:18px;color:#E8644E}.tip{margin:0 14px;font-size:15px;line-height:1.6}
+.card{margin:10px 12px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0001;scroll-margin-top:10px}
+.t{font-size:18px;font-weight:700;margin-bottom:10px}.t small{font-weight:400;color:#6B7280;margin-left:8px}
+.row{display:flex;gap:8px}button{flex:1;border:0;border-radius:12px;padding:14px 4px;font-size:16px;font-weight:600;color:#fff;background:#1F2A44}
+.rec{background:#E8644E}.rec.on{background:#c62828}.my{background:#5b7fb5}button:disabled{background:#ccc}
+.ch{display:block;width:100%;margin-top:8px;text-align:left;padding:13px 14px;background:#F3EFE7;color:#1F2A44;font-size:19px}
+.ch.ok{background:#2E7D4F;color:#fff}.ch.no{background:#F6C9C0}
+footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px;line-height:1.6}</style></head><body>
+<header><h1>한국어 4강 · 카페에서</h1><p>Lesson 4 · At the Café · Listen &amp; Say</p></header>
+<h2>Listen, then say it</h2><p class="tip">Tap ▶ 듣기 to listen. Tap ● 녹음 to record yourself, then ▶ 내 소리 to compare. Allow the microphone if asked.</p><div id="w"></div>
+<footer>© 2026 Koingsam(코잉샘) 제작 · 수강생 개인 학습용<br>Do not copy or share.<br>녹음은 폰 안에서만 쓰이고 어디로도 보내지지 않습니다.</footer>
+<script>
+const W=[["아이스 아메리카노 하나 주세요.","One iced americano, please."],["포장해 주세요.","To go, please."],["여기서 먹을게요.","For here."],["아니요, 괜찮아요.","No, thanks. / I'm good."],["드시고 가세요?","For here or to go?"],["포인트 카드 있으세요?","Do you have a points card?"],["빨대 주세요.","A straw, please."],["진동벨 울리면 오세요.","Come when the buzzer rings."]],A=[];let rec=null;
+const stop=()=>A.forEach(a=>a.pause());
+const play=a=>{stop();a.currentTime=0;a.play()};
+const snd=n=>{const a=new Audio(n+'.mp3?v=1');a.preload='none';A.push(a);return a};
+const el=(h,c)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
+W.forEach(([w,m],i)=>{const d=el('<div class="t">'+(i+1)+'. '+w+'<br><small style="margin:0">'+m+'</small></div><div class="row"><button class="ls">▶ 듣기</button><button class="rec">● 녹음</button><button class="my" disabled>▶ 내 소리</button></div>','card');
+const a=snd('w'+String(i+1).padStart(2,'0')),rb=d.querySelector('.rec'),my=d.querySelector('.my');let mine=null;
+d.querySelector('.ls').onclick=()=>play(a);my.onclick=()=>mine&&play(mine);
+rb.onclick=async()=>{if(rec&&rec.state=='recording'){rec.stop();return}stop();let s;
+try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('마이크를 허용해 주세요.');return}
+const ch=[],r=new MediaRecorder(s);rec=r;r.ondataavailable=e=>ch.push(e.data);
+r.onstop=()=>{s.getTracks().forEach(t=>t.stop());mine=new Audio(URL.createObjectURL(new Blob(ch,{type:r.mimeType})));A.push(mine);my.disabled=false;rb.classList.remove('on');rb.textContent='● 다시 녹음'};
+r.start();rb.classList.add('on');rb.textContent='■ 멈추기';setTimeout(()=>{if(r.state=='recording')r.stop()},60000)};
+d.id='w'+String(i+1).padStart(2,'0');document.getElementById('w').appendChild(d)});
+if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}
+</script></body></html>
