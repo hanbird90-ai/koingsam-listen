@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Koingsam Lesson 1 · Listen</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#FBF6EE;color:#1F2A44}
+header{background:#C0392B;color:#fff;padding:18px;text-align:center}h1{margin:0;font-size:21px}header p{margin:6px 0 0;font-size:14px}
+.card{margin:10px 12px;padding:14px;background:#fff;border-radius:14px}.t{font-size:22px;font-weight:700}.t small{display:block;font-size:14px;font-weight:400;color:#6B7280;margin:2px 0 10px}
+.row{display:flex;gap:8px}button{flex:1;border:0;border-radius:12px;padding:14px 4px;font-size:16px;font-weight:600;color:#fff;background:#1F2A44}.rec{background:#C0392B}.my{background:#5b7fb5}button:disabled{background:#ccc}
+.all{display:block;width:calc(100% - 24px);margin:12px}footer{text-align:center;font-size:12px;color:#888;padding:20px 12px 40px;line-height:1.6}</style></head><body>
+<header><h1>한국어로 나를 소개하기</h1><p>Koingsam · Lesson 1 · Listen and repeat</p></header><button class="all" id="all">▶ 전체 듣기 · Play all</button><div id="w"></div>
+<footer>© 2026 Koingsam (코잉샘) · @koingsam. All rights reserved.<br>AI voice · For personal study only.<br>Your recording stays on your phone.</footer>
+<script>
+const S=[['안녕하세요!','annyeonghaseyo · Hello!'],['저는 엠마예요.','jeoneun Emma-yeyo · I am Emma.'],['저는 BTS 팬이에요.','jeoneun BTS paen-ieyo · I am a BTS fan.'],['만나서 반가워요!','mannaseo bangawoyo · Nice to meet you!'],['다시요.','dasiyo · Again, please.'],['천천히요.','cheoncheonhiyo · Slowly, please.'],['몰라요.','mollayo · I don’t know.']];
+let a=new Audio();function play(n){a.onended=null;a.src='s'+n+'.mp3';a.play()}
+all.onclick=()=>{let i=1;play(i);a.onended=()=>{if(++i<=7)setTimeout(()=>{a.src='s'+i+'.mp3';a.play()},1200)}};
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="t">${s[0]}<small>${s[1]}</small></div><div class="row"><button>▶ 듣기</button><button class="rec">● 녹음</button><button class="my" disabled>▶ 내 소리</button></div>`;
+const [l,r,m]=d.querySelectorAll('button');let rec,url;l.onclick=()=>play(i+1);
+r.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),c=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>c.push(e.data);rec.onstop=()=>{url=URL.createObjectURL(new Blob(c,{type:rec.mimeType}));m.disabled=false;r.textContent='● 녹음';st.getTracks().forEach(t=>t.stop())};rec.start();r.textContent='■ 멈춤'}catch(e){alert('마이크를 허용해 주세요. Please allow the microphone.')}};
+m.onclick=()=>new Audio(url).play();w.appendChild(d)});
+</script></body></html>
