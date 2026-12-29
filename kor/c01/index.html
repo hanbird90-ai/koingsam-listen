@@ -8,9 +8,9 @@ header{background:linear-gradient(135deg,#FADCD5,#F7E9E6 55%,#E3EAF4);color:#3E4
 <footer>© 2026 Koingsam (코잉샘) · @koingsam. All rights reserved.<br>AI voice · For personal study only.<br>Your recording stays on your phone.</footer>
 <script>
 const S=[['안녕하세요!','annyeonghaseyo · Hello!'],['저는 엠마예요.','jeoneun Emma-yeyo · I am Emma.'],['저는 BTS 팬이에요.','jeoneun BTS paen-ieyo · I am a BTS fan.'],['만나서 반가워요!','mannaseo bangawoyo · Nice to meet you!'],['다시요.','dasiyo · Again, please.'],['천천히요.','cheoncheonhiyo · Slowly, please.'],['몰라요.','mollayo · I don’t know.']];
-let a=new Audio(),rate=1;function go(n){a.src='s'+n+'.mp3';a.playbackRate=rate;a.play()}function play(n){a.onended=null;go(n)}
-slow.onclick=()=>{rate=rate===1?0.75:1;a.playbackRate=rate;slow.classList.toggle('on',rate!==1);slow.textContent='🐢 천천히 듣기 · Slow ('+(rate===1?'off':'on')+')'};
-all.onclick=()=>{let i=1;play(i);a.onended=()=>{if(++i<=7)setTimeout(()=>go(i),1200)}};
+let a=new Audio(),rate=1;const B={},src=f=>B[f]||f+'?v=2';for(let n=1;n<=7;n++)for(const f of['s'+n+'.mp3','s'+n+'_slow.mp3'])fetch(f+'?v=2').then(r=>r.ok?r.blob():null).then(b=>{if(b)B[f]=URL.createObjectURL(b)}).catch(()=>{});function go(n){a.src=src('s'+n+(rate===1?'':'_slow')+'.mp3');a.play()}function play(n){a.onended=null;go(n)}
+slow.onclick=()=>{rate=rate===1?0.75:1;slow.classList.toggle('on',rate!==1);slow.textContent='🐢 천천히 듣기 · Slow ('+(rate===1?'off':'on')+')'};
+all.onclick=()=>{let i=1;play(i);a.onended=()=>{if(++i<=7)setTimeout(()=>go(i),800)}};
 S.forEach((s,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="t">${s[0]}<small>${s[1]}</small></div><div class="row"><button>▶ 듣기</button><button class="rec">● 녹음</button><button class="my" disabled>▶ 내 소리</button></div>`;
 const [l,r,m]=d.querySelectorAll('button');let rec,url;l.onclick=()=>play(i+1);
 r.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),c=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>c.push(e.data);rec.onstop=()=>{url=URL.createObjectURL(new Blob(c,{type:rec.mimeType}));m.disabled=false;r.textContent='● 녹음';st.getTracks().forEach(t=>t.stop())};rec.start();r.textContent='■ 멈춤'}catch(e){alert('마이크를 허용해 주세요. Please allow the microphone.')}};
